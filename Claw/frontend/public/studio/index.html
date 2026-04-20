@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>龙虾AI AIGC营销系统 v2.0</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+:root{--sb:#1e2a3a;--sb-h:#2a3a4e;--sb-a:#344b63;--bg:#f5f7fa;--pri:#2563eb;--pri-h:#1d4ed8;--pri-l:#eff6ff;--ok:#52c41a;--wa:#faad14;--er:#ff4d4f;--card-s:0 2px 8px rgba(0,0,0,.08);--card-r:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:#1f2937;overflow:hidden;height:100vh}
+.app{display:flex;height:100vh}
+.sb{width:240px;min-width:240px;background:linear-gradient(180deg,#0f172a 0%,#1a1a2e 50%,#16213e 100%);display:flex;flex-direction:column;color:#cbd5e1;z-index:50}
+.sb-logo{padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(135deg,rgba(225,29,72,.15),rgba(225,29,72,.05))}
+.sb-logo h1{font-size:20px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.sb-logo h1 span.logo-icon{font-size:28px;filter:drop-shadow(0 0 6px rgba(225,29,72,.5))}
+.sb-logo p{font-size:11px;color:#64748b;margin-top:4px}
+.sb-nav{flex:1;padding:8px 0;overflow-y:auto}
+.sb-sec{padding:8px 20px 4px;font-size:10px;font-weight:600;color:#475569;text-transform:uppercase;letter-spacing:.5px}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;font-size:13px;color:#94a3b8;border-left:3px solid transparent;transition:all .2s}
+.ni:hover{background:var(--sb-h);color:#e2e8f0}
+.ni.ac{background:var(--sb-a);color:#fff;border-left-color:var(--pri)}
+.ni .ico{font-size:16px;width:22px;text-align:center}
+.sb-user{padding:14px 20px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px}
+.sb-user .av{width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.mc{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.tb{height:54px;min-height:54px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 24px;justify-content:space-between}
+.bc{font-size:12px;color:#6b7280}.bc b{color:var(--pri);font-weight:500}
+.pt{font-size:17px;font-weight:600;color:#111827;margin-left:10px}
+.ca{flex:1;padding:20px 24px;overflow-y:auto;background:var(--bg)}
+.ps{display:none}.ps.ac{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.cd{background:#fff;border-radius:var(--card-r);box-shadow:var(--card-s);padding:20px;margin-bottom:16px;transition:all .2s}
+.cd:hover{box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.ct{font-size:14px;font-weight:600;color:#111827;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;border:none;outline:none}
+.btn-p{background:var(--pri);color:#fff}.btn-p:hover{background:var(--pri-h);transform:translateY(-1px)}
+.btn-o{background:#fff;color:#374151;border:1px solid #d1d5db}.btn-o:hover{border-color:var(--pri);color:var(--pri)}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-er{background:#fef2f2;color:#dc2626;border:1px solid #fecaca}.btn-er:hover{background:var(--er);color:#fff}
+.btn-s{padding:5px 10px;font-size:12px}
+.btn-l{padding:10px 24px;font-size:15px}
+.bg{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.bg-b{background:#fff1f2;color:#e11d48}.bg-g{background:#f0fdf4;color:#16a34a}.bg-y{background:#fffbeb;color:#d97706}.bg-r{background:#fef2f2;color:#dc2626}.bg-gr{background:#f3f4f6;color:#6b7280}.bg-p{background:#faf5ff;color:#9333ea}
+.sd{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+.sd-g{background:#52c41a}.sd-y{background:#faad14}.sd-r{background:#ff4d4f}.sd-x{background:#d1d5db}
+.inp{padding:8px 12px;border:1px solid #d1d5db;border-radius:7px;font-size:13px;outline:none;transition:all .2s;background:#fff;color:#1f2937;font-family:inherit}
+.inp:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.inp-s{padding-left:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239ca3af' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:10px center}
+select.inp{cursor:pointer;appearance:auto}
+textarea.inp{resize:vertical;min-height:80px;font-family:inherit}
+.tg{position:relative;width:44px;height:24px;cursor:pointer}.tg input{display:none}
+.tg-s{position:absolute;top:0;left:0;right:0;bottom:0;background:#d1d5db;border-radius:12px;transition:.3s}
+.tg-s:before{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.3s}
+.tg input:checked+.tg-s{background:var(--pri)}.tg input:checked+.tg-s:before{transform:translateX(20px)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 12px;background:#f9fafb;color:#6b7280;font-weight:500;border-bottom:1px solid #e5e7eb}
+td{padding:10px 12px;border-bottom:1px solid #f3f4f6;color:#374151}
+tr:hover td{background:#f9fafb}
+.mo{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .25s}
+.mo.sh{opacity:1;pointer-events:all}
+.ml{background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.15);max-width:640px;width:92%;max-height:82vh;overflow-y:auto;transform:scale(.92);transition:transform .25s}
+.mo.sh .ml{transform:scale(1)}
+.ml-lg{max-width:860px}
+.mh{padding:18px 24px;border-bottom:1px solid #f3f4f6;display:flex;justify-content:space-between;align-items:center}
+.mh h3{font-size:16px;font-weight:600}
+.mx{width:32px;height:32px;border-radius:7px;border:none;background:#f3f4f6;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:#6b7280;transition:all .2s}
+.mx:hover{background:#e5e7eb;color:#111827}
+.mb{padding:20px 24px}.mf{padding:14px 24px;border-top:1px solid #f3f4f6;display:flex;justify-content:flex-end;gap:8px}
+.tc{position:fixed;top:20px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:8px}
+.tt{padding:12px 18px;border-radius:8px;font-size:13px;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,.15);animation:ti .3s ease;display:flex;align-items:center;gap:8px;min-width:220px}
+.tt-s{background:#f0fdf4;color:#166534;border-left:4px solid #52c41a}
+.tt-e{background:#fef2f2;color:#991b1b;border-left:4px solid #ff4d4f}
+.tt-w{background:#fffbeb;color:#92400e;border-left:4px solid #faad14}
+.tt-i{background:#eff6ff;color:#1e40af;border-left:4px solid #2563eb}
+@keyframes ti{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.sc{background:#fff;border-radius:var(--card-r);box-shadow:var(--card-s);padding:16px 18px}
+.sc .sl{font-size:11px;color:#6b7280;margin-bottom:4px}.sc .sv{font-size:24px;font-weight:700;color:#111827}.sc .sch{font-size:11px;margin-top:3px}
+.sch.up{color:#16a34a}.sch.dn{color:#dc2626}
+.pb{height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden}.pb span{display:block;height:100%;border-radius:3px;transition:width .6s ease}
+.steps{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:20px;flex-wrap:wrap}
+.si{display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px}
+.sn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:#e5e7eb;color:#6b7280;transition:all .3s}
+.si.ac .sn{background:var(--pri);color:#fff}
+.si.done .sn{background:var(--ok);color:#fff}
+.slbl{font-size:12px;color:#6b7280}.si.ac .slbl{color:var(--pri);font-weight:500}.si.done .slbl{color:var(--ok)}
+.sline{width:30px;height:2px;background:#e5e7eb}.sline.ac{background:var(--pri)}.sline.done{background:var(--ok)}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fb{display:flex;justify-content:space-between;align-items:center}
+.tabs{display:flex;gap:0;border-bottom:2px solid #e5e7eb;margin-bottom:14px}
+.tab{padding:9px 18px;cursor:pointer;font-size:13px;color:#6b7280;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s}
+.tab:hover{color:#374151}.tab.ac{color:var(--pri);border-bottom-color:var(--pri);font-weight:500}
+.ck,.rd{display:flex;align-items:center;gap:6px;padding:4px 0;cursor:pointer;font-size:13px}
+.ck input,.rd input{accent-color:var(--pri)}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;background:#e5e7eb;border-radius:3px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--pri);cursor:pointer;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.var-hl{background:#fef3c7;color:#92400e;padding:1px 4px;border-radius:3px;font-family:monospace;font-size:12px}
+.sel-card{border:2px solid transparent;transition:all .2s;cursor:pointer}
+.sel-card:hover{border-color:#93c5fd;transform:translateY(-2px)}
+.sel-card.selected{border-color:var(--pri);background:var(--pri-l)}
+.video-preview-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s}
+.video-preview-overlay.sh{opacity:1;pointer-events:all}
+.video-preview-box{max-width:400px;width:90%;text-align:center}
+.video-preview-box video{width:100%;max-height:70vh;border-radius:12px;background:#000}
+.video-preview-box .vp-close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.video-preview-box .vp-close:hover{background:rgba(255,255,255,.4)}
+</style>
+<style id="iframe-mode">
+.iframe-mode .sb { display: none !important; }
+.iframe-mode .tb { display: none !important; }
+.iframe-mode .mc { margin: 0; }
+.iframe-mode .ca { padding: 16px 20px; height: 100vh; }
+</style>
+<script>
+if (window.self !== window.top) {
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector('.app').classList.add('iframe-mode');
+  });
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'navigate' && e.data.page) {
+      if (typeof go === 'function') go(e.data.page);
+    }
+  });
+}
+</script>
+</head>
+
+<body>
+<div class="app">
+<aside class="sb">
+<div class="sb-logo"><h1>🦞 龙虾AI</h1><p>AIGC 营销系统 v2.0</p></div>
+<nav class="sb-nav">
+<div class="sb-sec">📂 资源库</div>
+<div class="ni ac" onclick="go('ip')" data-p="ip"><span class="ico">🎭</span>虚拟人IP管理</div>
+<div class="ni" onclick="go('persona')" data-p="persona"><span class="ico">📝</span>人设库</div>
+<div class="ni" onclick="go('script')" data-p="script"><span class="ico">💬</span>话术库</div>
+<div class="ni" onclick="go('style')" data-p="style"><span class="ico">🎨</span>风格库</div>
+<div class="sb-sec" style="margin-top:8px">🎬 AI GC 生产工坊</div>
+<div class="ni" onclick="go('studio')" data-p="studio"><span class="ico">🎬</span>内容生产工作台</div>
+<div class="sb-sec" style="margin-top:8px">📡 账号运营中心</div>
+<div class="ni" onclick="go('publish')" data-p="publish"><span class="ico">📤</span>多平台发布中心</div>
+<div class="ni" onclick="go('account')" data-p="account"><span class="ico">👥</span>账号矩阵管理</div>
+<div class="ni" onclick="go('antiban')" data-p="antiban"><span class="ico">🛡️</span>防封号/自动分发</div>
+<div class="sb-sec" style="margin-top:8px">📊 运营</div>
+<div class="ni" onclick="go('comment')" data-p="comment"><span class="ico">💬</span>评论互动管理</div>
+<div class="ni" onclick="go('dash')" data-p="dash"><span class="ico">📊</span>数据看板</div>
+<div class="ni" onclick="go('cluster')" data-p="cluster"><span class="ico">🖥️</span>AI节点集群管理</div>
+</nav>
+<div class="sb-user"><div class="av">L</div><div><div style="color:#e2e8f0;font-size:13px;font-weight:500">Leo 管理员</div><div style="font-size:10px;color:#64748b">超级管理员</div></div></div>
+</aside>
+<div class="mc">
+<header class="tb"><div style="display:flex;align-items:center"><span class="bc">首页 / <b id="bc-t">虚拟人IP管理</b></span><span class="pt" id="pg-t">虚拟人IP管理</span></div><div style="display:flex;gap:8px"><button class="btn btn-o btn-s" onclick="toast('i','系统运行正常')">🔔 通知</button><button class="btn btn-o btn-s" onclick="toast('i','Demo演示模式')">⚙️</button></div></header>
+<div class="ca">
+<section id="pg-ip" class="ps ac"></section>
+<section id="pg-persona" class="ps"></section>
+<section id="pg-script" class="ps"></section>
+<section id="pg-style" class="ps"></section>
+<section id="pg-studio" class="ps"></section>
+<section id="pg-publish" class="ps"><div class="cd" style="text-align:center;padding:60px;color:#9ca3af">📤 多平台发布中心 — 后续迭代</div></section>
+<section id="pg-account" class="ps"><div class="cd" style="text-align:center;padding:60px;color:#9ca3af">👥 账号矩阵管理 — 后续迭代</div></section>
+<section id="pg-antiban" class="ps"><div class="cd" style="text-align:center;padding:60px;color:#9ca3af">🛡️ 防封号/自动分发 — 后续迭代</div></section>
+<section id="pg-comment" class="ps"><div class="cd" style="text-align:center;padding:60px;color:#9ca3af">💬 评论互动管理 — 后续迭代</div></section>
+<section id="pg-dash" class="ps"><div class="cd" style="text-align:center;padding:60px;color:#9ca3af">📊 数据看板 — 后续迭代</div></section>
+<section id="pg-cluster" class="ps"><div class="cd" style="text-align:center;padding:60px;color:#9ca3af">🖥️ AI节点集群管理 — 后续迭代</div></section>
+</div></div></div>
+<div class="mo" id="mo-box"><div class="ml" id="mo-inner"><div class="mh"><h3 id="mo-title">详情</h3><button class="mx" onclick="cModal()">✕</button></div><div class="mb" id="mo-body"></div><div class="mf" id="mo-foot"></div></div></div>
+<div class="tc" id="tc"></div>
+
+<!-- 视频预览层 -->
+<div class="video-preview-overlay" id="vp-overlay" onclick="closeVideoPreview(event)">
+  <div class="video-preview-box">
+    <button class="vp-close" onclick="closeVideoPreview()">✕</button>
+    <video id="vp-video" controls playsinline style="width:100%;border-radius:12px">
+      <source src="7a6ce853076cca8c6dc4ebd932b7a14e.mov" type="video/quicktime">
+      <source src="7a6ce853076cca8c6dc4ebd932b7a14e.mov" type="video/mp4">
+      您的浏览器不支持视频播放
+    </video>
+    <div style="color:#fff;margin-top:12px;font-size:14px" id="vp-title">视频预览</div>
+    <div style="color:#9ca3af;font-size:12px;margin-top:4px" id="vp-info">小雅 · 30秒快速种草带货</div>
+  </div>
+</div>
+
+<script>
+// ========== MOCK DATA ==========
+const DEFAULT_STUDIO_TASKS=[
+{id:'t_001',title:'种草带货-棕色马甲展示',vp:'小雅',emoji:'👩‍🦰',tpl:'30秒快速种草带货',dur:'30s',status:'done',created:'2026-04-18 14:30',videoFile:'马甲预览视频.mp4'},
+{id:'t_002',title:'种草带货-白色衣服展示',vp:'小雅',emoji:'👩‍🦰',tpl:'30秒快速种草带货',dur:'30s',status:'done',created:'2026-04-18 15:10',videoFile:'白色衣服.mp4'},
+{id:'t_003',title:'香港西餐厅探店口播',vp:'小雅',emoji:'👩‍🦰',tpl:'探店博主视频',dur:'30s',status:'done',created:'2026-04-18 16:00',videoFile:'餐厅探店demo.mp4'}
+];
+const DEFAULT_PUBLISH_ACCOUNTS=[
+{id:'acc_xhs_001',platform:'xiaohongshu',nickname:'雅雅美妆日记',avatar:'🧴',cookie_status:'valid',fans_count:86000,notes_count:62,group:'美妆矩阵',last_check:'2026-04-18 17:30'},
+{id:'acc_xhs_003',platform:'xiaohongshu',nickname:'潮玩Z穿搭',avatar:'👗',cookie_status:'expiring',fans_count:15000,notes_count:45,group:'穿搭矩阵',last_check:'2026-04-18 16:00'},
+{id:'acc_xhs_004',platform:'xiaohongshu',nickname:'大厨探美食',avatar:'🍜',cookie_status:'valid',fans_count:8500,notes_count:18,group:'美食矩阵',last_check:'2026-04-18 17:00'}
+];
+const DEFAULT_PUBLISH_LOGS=[
+{id:'pub_001',taskId:'t_001',accountId:'acc_xhs_001',accountName:'雅雅美妆日记',platform:'xiaohongshu',status:'published',title:'种草带货-棕色马甲展示',created:'2026-04-18 14:35',publishTime:'2026-04-18 14:35',noteUrl:'https://www.xiaohongshu.com/explore/example1'},
+{id:'pub_002',taskId:'t_003',accountId:'acc_xhs_004',accountName:'大厨探美食',platform:'xiaohongshu',status:'scheduled',title:'香港西餐厅探店口播',created:'2026-04-18 18:20',publishTime:'2026-04-18 20:00',noteUrl:''},
+{id:'pub_003',taskId:'t_002',accountId:'acc_xhs_003',accountName:'潮玩Z穿搭',platform:'xiaohongshu',status:'failed',title:'种草带货-白色衣服展示',created:'2026-04-18 16:30',publishTime:'2026-04-18 16:30',noteUrl:'',error:'账号 Cookie 即将过期，发布校验未通过'}
+];
+const DEFAULT_MANAGED_ACCOUNTS=[
+{id:'acc_xhs_001',platform:'xiaohongshu',nickname:'雅雅美妆日记',xhs_id:'5201314520',avatar:'📕',cookie_status:'valid',cookie_last_check:'2026-04-18 17:30',fans_count:86000,following_count:320,notes_count:62,likes_collected:152000,group:'美妆矩阵',remark:'主力美妆账号',health_score:85,risk_level:'low',daily_post_count:2,daily_post_limit:3,last_post_time:'2026-04-18 14:30',violation_count:0,status:'active',created_at:'2026-03-01',updated_at:'2026-04-18'},
+{id:'acc_xhs_002',platform:'xiaohongshu',nickname:'元气Mia生活',xhs_id:'6688778899',avatar:'🌿',cookie_status:'expired',cookie_last_check:'2026-04-17 10:00',fans_count:32000,following_count:180,notes_count:28,likes_collected:68000,group:'生活矩阵',remark:'生活好物分享',health_score:0,risk_level:'medium',daily_post_count:0,daily_post_limit:3,last_post_time:'2026-04-15 20:00',violation_count:0,status:'warning',created_at:'2026-03-10',updated_at:'2026-04-17'},
+{id:'acc_xhs_003',platform:'xiaohongshu',nickname:'潮玩Z穿搭',xhs_id:'9988776655',avatar:'👗',cookie_status:'expiring',cookie_last_check:'2026-04-18 16:00',fans_count:15000,following_count:95,notes_count:45,likes_collected:42000,group:'穿搭矩阵',remark:'',health_score:72,risk_level:'medium',daily_post_count:1,daily_post_limit:3,last_post_time:'2026-04-18 10:00',violation_count:1,status:'active',created_at:'2026-02-15',updated_at:'2026-04-18'},
+{id:'acc_xhs_004',platform:'xiaohongshu',nickname:'大厨探美食',xhs_id:'1122334455',avatar:'🍜',cookie_status:'valid',cookie_last_check:'2026-04-18 17:00',fans_count:8500,following_count:52,notes_count:18,likes_collected:21000,group:'美食矩阵',remark:'探店号',health_score:90,risk_level:'low',daily_post_count:0,daily_post_limit:3,last_post_time:'2026-04-17 12:30',violation_count:0,status:'active',created_at:'2026-04-01',updated_at:'2026-04-18'},
+{id:'acc_xhs_005',platform:'xiaohongshu',nickname:'知识星球Leo',xhs_id:'5566778800',avatar:'📘',cookie_status:'valid',cookie_last_check:'2026-04-18 17:30',fans_count:12000,following_count:200,notes_count:35,likes_collected:38000,group:'知识矩阵',remark:'',health_score:88,risk_level:'low',daily_post_count:1,daily_post_limit:3,last_post_time:'2026-04-18 09:00',violation_count:0,status:'active',created_at:'2026-03-20',updated_at:'2026-04-18'}
+];
+const D={
+vps:[
+{id:'ip_001',name:'小雅',emoji:'👩‍🦰',cat:'美妆博主',gradient:'#fecdd3,#fda4af',status:'running',persona_id:'ps_001',style_id:'st_001',platforms:['douyin','tiktok','xiaohongshu'],stats:{fans:125000,videos:86,avgPlay:15000,interact:1200},voice:{id:'cosyvoice_female_01',speed:1.0,emotion:'cheerful'},created:'2026-03-15',photos:['assets/xiaoya-front.jpg','assets/xiaoya-side.jpg','assets/xiaoya-front2.jpg']},
+{id:'ip_002',name:'老王说科技',emoji:'👨‍💻',cat:'数码测评',gradient:'#bfdbfe,#93c5fd',status:'running',persona_id:'ps_002',style_id:'st_002',platforms:['douyin','youtube','bilibili'],stats:{fans:83000,videos:124,avgPlay:22000,interact:1800},voice:{id:'cosyvoice_male_01',speed:1.0,emotion:'calm'},created:'2026-03-10'},
+{id:'ip_003',name:'元气少女Mia',emoji:'👧',cat:'生活好物',gradient:'#bbf7d0,#86efac',status:'running',persona_id:'ps_003',style_id:'st_003',platforms:['xiaohongshu','douyin','instagram'],stats:{fans:251000,videos:203,avgPlay:35000,interact:4200},voice:{id:'cosyvoice_female_02',speed:1.1,emotion:'cheerful'},created:'2026-02-20'},
+{id:'ip_004',name:'知识星球Leo',emoji:'🧑‍🏫',cat:'知识科普',gradient:'#c4b5fd,#a78bfa',status:'configuring',persona_id:'ps_004',style_id:'st_004',platforms:['bilibili','youtube'],stats:{fans:56000,videos:45,avgPlay:18000,interact:950},voice:{id:'cosyvoice_male_02',speed:0.95,emotion:'calm'},created:'2026-03-25'},
+{id:'ip_005',name:'潮玩小Z',emoji:'🧑‍🎤',cat:'潮流穿搭',gradient:'#fde68a,#fbbf24',status:'running',persona_id:'ps_005',style_id:'st_005',platforms:['douyin','xiaohongshu','tiktok'],stats:{fans:187000,videos:156,avgPlay:28000,interact:3100},voice:{id:'cosyvoice_female_03',speed:1.05,emotion:'cheerful'},created:'2026-01-15'},
+{id:'ip_006',name:'美食家大厨',emoji:'👨‍🍳',cat:'美食探店',gradient:'#fed7aa,#fdba74',status:'configuring',persona_id:'',style_id:'',platforms:['douyin','kuaishou'],stats:{fans:32000,videos:28,avgPlay:9500,interact:680},voice:{id:'cosyvoice_male_01',speed:1.0,emotion:'cheerful'},created:'2026-04-01'}
+],
+personas:[
+{id:'ps_001',name:'温柔带货姐姐',scene:'电商带货',tags:['温柔','亲和','专业'],desc:'像闺蜜一样推荐好物，语气温柔但不做作，强调真实使用体验',prompt:'你是一位温柔亲和的美妆博主，像闺蜜一样跟粉丝分享好物。语气自然、真诚，不用夸张的营销话术。你会：1）先说自己的真实使用感受；2）客观对比同类产品；3）给出适合的人群建议；4）用日常化的语言，避免生硬推销。',tone:'温柔、亲切、像朋友聊天',forbidden:['绝对最好','不买就亏了','赶紧下单','全网最低价'],examples:['姐妹们～今天分享一个我用了三个月真的回购了的好东西','说实话这个不是每个人都适合，油皮的宝子可能要考虑一下','对比了一下XX家的，这个在持妆度上确实强很多'],bindIps:['ip_001']},
+{id:'ps_002',name:'理性测评达人',scene:'数码测评',tags:['专业','客观','严谨'],desc:'用数据和事实说话，不吹不黑，给出真实测评',prompt:'你是一位专业的数码产品测评师。你的风格是：1）用具体的跑分数据、续航时间、温度测试等客观指标说话；2）优缺点都要提，不偏向任何品牌；3）给出明确的购买建议和适用人群；4）使用专业但不晦涩的语言。',tone:'专业、客观、有理有据',forbidden:['吊打','完爆','秒杀一切','遥遥领先'],examples:['这次我们用3DMark跑了三轮测试，平均分数是...','说优点之前，先聊聊我发现的几个问题','如果你的预算在3000-4000，我更推荐...'],bindIps:['ip_002']},
+{id:'ps_003',name:'元气种草官',scene:'探店种草',tags:['活泼','真诚','少女感'],desc:'充满活力的种草达人，用真实体验感染观众',prompt:'你是一个充满元气的生活好物种草达人。你的特点是：1）语气活泼，带有少女感的惊喜和兴奋；2）分享真实使用体验，好的坏的都说；3）善于用生动的比喻描述产品体验；4）互动性强，经常问粉丝意见。',tone:'活泼、元气、真诚、有感染力',forbidden:['赶紧买','错过就没了','我求求你们买'],examples:['天呐！这个也太好用了叭！！','姐妹们你们猜猜这个多少钱？','说真的一开始我也半信半疑，但用了之后...真香！'],bindIps:['ip_003']},
+{id:'ps_004',name:'知识分享者',scene:'知识科普',tags:['权威','耐心','逻辑清晰'],desc:'将复杂知识通俗化，耐心解答，逻辑清晰',prompt:'你是一位知识科普博主，擅长把复杂概念讲得通俗易懂。你的风格是：1）用生活中的例子来解释专业概念；2）循序渐进，从简单到复杂；3）鼓励提问，营造学习氛围；4）偶尔用幽默化解枯燥感。',tone:'权威但亲切、耐心、条理分明',forbidden:['你们这都不知道','太简单了','随便搜搜就知道'],examples:['今天用一个故事来解释什么是量子计算','很多人问我这个问题，今天统一回答一下','简单来说就是——想象你面前有两扇门...'],bindIps:['ip_004']},
+{id:'ps_005',name:'搞笑吃货',scene:'美食探店',tags:['幽默','接地气','吃货'],desc:'用搞笑方式分享美食，接地气的吃货人设',prompt:'你是一个搞笑的美食探店博主。你的风格是：1）用夸张但有趣的表达描述食物味道；2）会吐槽也会真心推荐；3）关注性价比，替普通人说话；4）用方言或网络流行语增加亲切感。',tone:'搞笑、接地气、吃货属性拉满',forbidden:['这是我吃过最好的','没有之一'],examples:['兄弟们！这碗面差点给我干沉默了！','老板看我吃相都愣住了哈哈哈','人均30块钱能吃成这样？我直接磕头！'],bindIps:['ip_006']}
+],
+scripts:[
+{id:'sc_001',name:'美妆带货开场白-温柔版',scene:'电商带货',type:'开场话术',content:'嗨～姐妹们好呀，今天给大家分享一个我最近超爱的{product_type}！这个{product_name}我已经用了快{duration}了，真的有话要说～',vars:['product_type','product_name','duration'],tags:['温柔','美妆','开场'],usage:156,rating:4.5},
+{id:'sc_002',name:'产品卖点介绍-对比法',scene:'电商带货',type:'产品介绍话术',content:'说实话之前我也一直用{competitor}，但自从换了{product_name}之后，{benefit1}这一点真的提升太明显了。最关键的是{benefit2}，这个价位能做到这样我觉得很可以了。',vars:['competitor','product_name','benefit1','benefit2'],tags:['对比','卖点','专业'],usage:98,rating:4.2},
+{id:'sc_003',name:'限时优惠促销引导',scene:'电商带货',type:'促销引导话术',content:'姐妹们注意啦！今天直播间有{discount}的专属优惠，原价{original_price}现在只要{sale_price}！而且前{limit}单还送{gift}，手慢无哦～',vars:['discount','original_price','sale_price','limit','gift'],tags:['促销','限时','引导'],usage:234,rating:4.8},
+{id:'sc_004',name:'用户痛点共鸣',scene:'电商带货',type:'痛点话术',content:'你是不是也遇到过{pain_point}的问题？之前我也是这样，试了好多{category}都不管用，直到遇到了这个{product_name}...',vars:['pain_point','category','product_name'],tags:['痛点','共鸣','引入'],usage:178,rating:4.6},
+{id:'sc_005',name:'直播开播暖场',scene:'直播互动',type:'开播话术',content:'家人们好呀～欢迎来到直播间！今天给大家准备了{count}款超值好物，每一款都是我亲自试过的！先点个关注不迷路，咱们马上开始～',vars:['count'],tags:['开播','暖场','互动'],usage:89,rating:4.3},
+{id:'sc_006',name:'评论区互动引导',scene:'直播互动',type:'互动引导话术',content:'觉得{product_name}好看的宝子评论区扣{number}！想看{next_content}的扣{number2}！你们的互动就是我更新的动力呀～',vars:['product_name','number','next_content','number2'],tags:['互动','评论','引导'],usage:312,rating:4.7},
+{id:'sc_007',name:'探店到店开场',scene:'探店种草',type:'到店开场话术',content:'终于来到了传说中的{shop_name}！在{platform}上看到好多人推荐这家{category}，今天我来替大家试试到底值不值！',vars:['shop_name','platform','category'],tags:['探店','开场','期待'],usage:67,rating:4.1},
+{id:'sc_008',name:'探店产品体验',scene:'探店种草',type:'产品体验话术',content:'这道{dish_name}一上来我就被惊艳到了！{appearance_desc}，吃一口{taste_desc}，人均{price}能吃到这个水准，我觉得{rating}！',vars:['dish_name','appearance_desc','taste_desc','price','rating'],tags:['体验','评价','美食'],usage:45,rating:4.4},
+{id:'sc_009',name:'Vlog日常开场',scene:'日常生活',type:'Vlog开场话术',content:'早上好呀～今天是{date}，{weather_desc}，计划是{plan}。跟我一起度过这一天吧！',vars:['date','weather_desc','plan'],tags:['Vlog','日常','开场'],usage:56,rating:4.0},
+{id:'sc_010',name:'通用结尾引导',scene:'通用',type:'结尾引导话术',content:'好啦今天的分享就到这里～觉得有用的话记得{action1}，有什么想看的内容评论区告诉我，我们{next_time}见！{ending_emoji}',vars:['action1','next_time','ending_emoji'],tags:['结尾','引导','通用'],usage:445,rating:4.9}
+],
+styles:[
+{id:'st_001',name:'清新自然-美妆种草',cat:'美妆',visual:{tone:'暖色',filter:'自然清新',subtitle:'圆润白色+阴影',transition:'淡入淡出',bgm:'轻快BGM',thumbnail:'产品特写+文字标题'},voice:{id:'cosyvoice_female_01',speed:[0.9,1.1],emotion:'cheerful',pause:0.3},gradient:'#fecdd3,#fbcfe8',usage:89},
+{id:'st_002',name:'科技酷感-数码评测',cat:'数码',visual:{tone:'冷色',filter:'高对比度',subtitle:'简约白色无衬线',transition:'快切',bgm:'电子节拍',thumbnail:'产品渲染图+参数'},voice:{id:'cosyvoice_male_01',speed:[0.95,1.05],emotion:'calm',pause:0.2},gradient:'#bfdbfe,#a5b4fc',usage:67},
+{id:'st_003',name:'元气活力-生活分享',cat:'生活',visual:{tone:'高饱和',filter:'明亮鲜艳',subtitle:'黄色醒目+描边',transition:'弹跳',bgm:'欢快流行',thumbnail:'人物特写+emoji'},voice:{id:'cosyvoice_female_02',speed:[1.0,1.2],emotion:'cheerful',pause:0.15},gradient:'#bbf7d0,#6ee7b7',usage:134},
+{id:'st_004',name:'知识简约-教学科普',cat:'知识',visual:{tone:'中性',filter:'低饱和',subtitle:'黑色简约+底色',transition:'左右推',bgm:'轻柔钢琴',thumbnail:'文字主题+简洁图标'},voice:{id:'cosyvoice_male_02',speed:[0.85,1.0],emotion:'calm',pause:0.4},gradient:'#c4b5fd,#d8b4fe',usage:42},
+{id:'st_005',name:'潮流街头-穿搭展示',cat:'穿搭',visual:{tone:'高反差',filter:'胶片质感',subtitle:'街头涂鸦风',transition:'快速闪切',bgm:'嘻哈节拍',thumbnail:'全身穿搭+品牌tag'},voice:{id:'cosyvoice_female_03',speed:[1.05,1.15],emotion:'cheerful',pause:0.2},gradient:'#fde68a,#fcd34d',usage:78}
+],
+templates:[
+{id:'tpl_001',name:'30秒快速种草带货',icon:'🛍️',dur:'30s',durSec:30,scene:'电商/好物',struct:'虚拟人穿着商品展示+口播带货引导',needProduct:true,videoFile:'马甲预览视频.mp4',defaultPrompt:'超写实虚拟人小姐姐，形象精致自然，神态亲切有亲和力，身处明亮整洁的服装工作室场景，背景摆放着面料、衣架、服装设计稿，整体氛围专业又温馨。虚拟人正面面向镜头，自然抬手轻触身上穿着的棕色马甲，语气热情活泼，对着镜头清晰口述："家人们，这件马甲质感非常好，轻薄透气，时尚美观；感兴趣的宝宝们可以点视频左下角进行加入购物车！"画面高清流畅，光影柔和，人物口型同步精准，动作自然不僵硬，整体为直播带货式竖屏短视频风格，画质 4K，氛围感强，人物表现力生动。'},
+{id:'tpl_002',name:'探店博主视频',icon:'🏪',dur:'30s',durSec:30,scene:'美食/探店',struct:'虚拟人探店口播+环境展示+推荐引导',needProduct:false,videoFile:'餐厅探店demo.mp4',defaultPrompt:'生成同款精致虚拟人小姐姐，形象优雅大方，身处装修高级有氛围感的香港西餐厅内，背景有精致餐桌、西餐餐具、柔和暖光与简约装饰，整体环境轻奢有格调。虚拟人穿着性感又不失优雅的修身吊带连衣裙，身材线条优美，穿搭时尚高级不低俗，自然面对镜头，语气亲切灵动，做美食探店口播："这家藏在香港的西餐厅也太有格调啦，环境超赞，菜品颜值和味道都在线，非常适合约会或者小聚，推荐大家来打卡～"画面为竖屏高清短视频质感，光影柔和细腻，人物口型同步自然，动作优雅得体，整体是精致港式探店风格，画质清晰，氛围感拉满。'},
+{id:'tpl_003',name:'自定义 / 更多模板',icon:'✏️',dur:'自定义',durSec:30,scene:'自定义',struct:'自由填写Prompt，自定义视频内容',needProduct:false,videoFile:'7a6ce853076cca8c6dc4ebd932b7a14e.mov',defaultPrompt:''}
+],
+tasks:[],
+publishAccounts:[],
+publishLogs:[],
+managedAccounts:[]
+};
+
+// ========== API LAYER ==========
+const API_BASE='http://localhost:3001';
+const API={
+  vps:{list:()=>D.vps,get:(id)=>D.vps.find(v=>v.id===id),create:(d)=>{d.id='ip_'+Date.now();D.vps.push(d);return d},update:(id,d)=>{let i=D.vps.findIndex(v=>v.id===id);if(i>=0)Object.assign(D.vps[i],d);return D.vps[i]},del:(id)=>{D.vps=D.vps.filter(v=>v.id!==id)}},
+  personas:{list:()=>D.personas,get:(id)=>D.personas.find(p=>p.id===id),create:(d)=>{d.id='ps_'+Date.now();D.personas.push(d);return d},update:(id,d)=>{let i=D.personas.findIndex(p=>p.id===id);if(i>=0)Object.assign(D.personas[i],d);return D.personas[i]},del:(id)=>{D.personas=D.personas.filter(p=>p.id!==id)}},
+  scripts:{list:()=>D.scripts,get:(id)=>D.scripts.find(s=>s.id===id)},
+  styles:{list:()=>D.styles,get:(id)=>D.styles.find(s=>s.id===id)},
+  tpls:{list:()=>D.templates,get:(id)=>D.templates.find(t=>t.id===id)},
+  tasks:{list:()=>sortStudioTasks(D.tasks.map(normalizeStudioTask))},
+  publishAccounts:{list:()=>D.publishAccounts||[]},
+  publishLogs:{list:()=>sortPublishLogs((D.publishLogs||[]).map(normalizePublishLog))},
+  managedAccounts:{list:()=>sortManagedAccounts((D.managedAccounts||[]).map(normalizeManagedAccount)),get:(id)=>((D.managedAccounts||[]).map(normalizeManagedAccount).find(acc=>acc.id===id))}
+};
+
+// ========== STATE ==========
+const S={page:'ip',studioStep:1,selVP:null,selTpl:null,promptText:'',extraRefs:[],genCfg:{resolution:'1080x1920',duration:30,mode:'standard',seed:''},generatedVideoUrl:'',lastTaskId:'',lastGenElapsed:0,lastSubmittedVideoPayload:null,preparingVideoPayload:false,publishSelTaskId:'',publishSelAccountIds:[],publishMode:'now',publishSubmitting:false,publishStatusMessage:'',accountSearch:'',accountStatusFilter:'all',accountLoginSessionId:'',accountLoginStep:'idle',accountLoginMessage:'',accountLoginImage:''};
+
+// ========== UTILS ==========
+const $=id=>document.getElementById(id);
+function toast(t,m){const c=$('tc'),d=document.createElement('div');d.className='tt tt-'+(t==='s'?'s':t==='e'?'e':t==='w'?'w':'i');const icons={s:'✅',e:'❌',w:'⚠️',i:'ℹ️'};d.innerHTML=`<span>${icons[t]||'ℹ️'}</span><span>${m}</span>`;c.appendChild(d);setTimeout(()=>{d.style.opacity='0';d.style.transform='translateX(40px)';d.style.transition='.3s';setTimeout(()=>d.remove(),300)},3000)}
+function oModal(title,body,foot,lg){const m=$('mo-box'),i=$('mo-inner');$('mo-title').textContent=title;$('mo-body').innerHTML=body;$('mo-foot').innerHTML=foot||'';i.className=lg?'ml ml-lg':'ml';m.classList.add('sh')}
+function resetManagedAccountLoginState(){S.accountLoginSessionId='';S.accountLoginStep='idle';S.accountLoginMessage='';S.accountLoginImage=''}
+function cModal(){const sessionId=S.accountLoginSessionId;resetManagedAccountLoginState();if(sessionId){fetch(`${API_BASE}/api/xhs/login/cancel?session_id=${encodeURIComponent(sessionId)}`,{method:'POST'}).catch(()=>{})}$('mo-box').classList.remove('sh')}
+$('mo-box').addEventListener('click',e=>{if(e.target===$('mo-box'))cModal()});
+function fmtFans(n){return n>=10000?(n/10000).toFixed(1)+'万':n.toString()}
+function statusBg(s){return s==='running'?'bg-g':s==='configuring'?'bg-y':'bg-gr'}
+function statusTxt(s){return s==='running'?'运营中':s==='configuring'?'待配置':'已暂停'}
+function statusDot(s){return s==='running'?'sd-g':s==='configuring'?'sd-y':'sd-x'}
+function hlVars(str){return str.replace(/\{(\w+)\}/g,'<span class="var-hl">{$1}</span>')}
+function withNode(id,handler){const node=$(id);if(node&&typeof handler==='function')handler(node);return node}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function setNodeText(id,text){return withNode(id,node=>{node.textContent=text})}
+function setNodeHTML(id,html){return withNode(id,node=>{node.innerHTML=html})}
+function setNodeStyle(id,prop,value){return withNode(id,node=>{node.style[prop]=value})}
+function setNodeDisabled(id,disabled){return withNode(id,node=>{node.disabled=!!disabled})}
+function openVideoExternal(videoSrc){if(!videoSrc){toast('i','暂无可预览的视频');return}window.open(videoSrc,'_blank')}
+
+function openVideoPreview(title,info,videoSrc){
+  const overlay=$('vp-overlay');
+  const video=$('vp-video');
+  if(!overlay||!video)return;
+  if(title)setNodeText('vp-title',title);
+  if(info)setNodeText('vp-info',info);
+  if(videoSrc){
+    const src=String(videoSrc).trim();
+    if(src){
+      video.pause();
+      video.removeAttribute('src');
+      video.querySelectorAll('source').forEach(node=>node.remove());
+      const primary=document.createElement('source');
+      primary.src=src;
+      primary.type=src.toLowerCase().endsWith('.mov')?'video/quicktime':'video/mp4';
+      video.appendChild(primary);
+      if(primary.type!=='video/mp4'){
+        const fallback=document.createElement('source');
+        fallback.src=src;
+        fallback.type='video/mp4';
+        video.appendChild(fallback);
+      }
+      video.load();
+    }
+  }
+  overlay.classList.add('sh');
+  video.currentTime=0;
+  const playPromise=video.play();
+  if(playPromise&&typeof playPromise.catch==='function')playPromise.catch(()=>{});
+}
+function closeVideoPreview(e){
+  const overlay=$('vp-overlay');
+  const video=$('vp-video');
+  if(!overlay||!video)return;
+  if(e&&e.target!==overlay&&!e.target.classList.contains('vp-close'))return;
+  overlay.classList.remove('sh');
+  video.pause();
+}
+
+const STUDIO_TASKS_STORAGE_KEY='claw_studio_tasks_v1';
+const STUDIO_PUBLISH_LOGS_STORAGE_KEY='claw_studio_publish_logs_v1';
+const STUDIO_MANAGED_ACCOUNTS_STORAGE_KEY='claw_studio_managed_accounts_v1';
+function normalizeStudioTask(task,index){
+  const created=task&&task.created?String(task.created):new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-');
+  const createdAt=task&&task.createdAt?Number(task.createdAt):(Date.parse(created.replace(' ','T'))||0);
+  return {
+    id:task&&task.id?String(task.id):'task_'+Date.now()+'_'+index,
+    taskId:task&&task.taskId?String(task.taskId):'',
+    title:task&&task.title?String(task.title):'未命名视频任务',
+    vp:task&&task.vp?String(task.vp):'虚拟人',
+    emoji:task&&task.emoji?String(task.emoji):'🎬',
+    tpl:task&&task.tpl?String(task.tpl):'模板',
+    dur:task&&task.dur?String(task.dur):'8s',
+    status:task&&task.status?String(task.status):'done',
+    created,
+    createdAt,
+    videoFile:task&&task.videoFile?String(task.videoFile):'',
+    resolution:task&&task.resolution?String(task.resolution):'',
+    mode:task&&task.mode?String(task.mode):'',
+    prompt:task&&task.prompt?String(task.prompt):'',
+    elapsed:task&&task.elapsed?Number(task.elapsed):0
+  };
+}
+function sortStudioTasks(tasks){
+  return [...tasks].sort((a,b)=>(Number((b&&b.createdAt)||0)-Number((a&&a.createdAt)||0)));
+}
+function loadStudioTasks(){
+  try{
+    const raw=window.localStorage.getItem(STUDIO_TASKS_STORAGE_KEY);
+    if(raw){
+      const parsed=JSON.parse(raw);
+      if(Array.isArray(parsed)&&parsed.length){
+        return sortStudioTasks(parsed.map(normalizeStudioTask));
+      }
+    }
+  }catch(err){
+    console.warn('读取历史任务失败:',err);
+  }
+  return sortStudioTasks(DEFAULT_STUDIO_TASKS.map(normalizeStudioTask));
+}
+function persistStudioTasks(){
+  try{
+    window.localStorage.setItem(STUDIO_TASKS_STORAGE_KEY,JSON.stringify(sortStudioTasks(D.tasks)));
+  }catch(err){
+    console.warn('保存历史任务失败:',err);
+  }
+}
+function resetStudioAfterSave(){
+  S.studioStep=1;
+  S.selVP=null;
+  S.selTpl=null;
+  S.promptText='';
+  S.extraRefs=[];
+  S.genCfg={resolution:'1080x1920',duration:30,mode:'standard',seed:''};
+  S.generatedVideoUrl='';
+  S.lastTaskId='';
+  S.lastGenElapsed=0;
+  S.lastSubmittedVideoPayload=null;
+  S.preparingVideoPayload=false;
+}
+function buildStudioTaskTitle(vp,tpl){
+  const prompt=(S.promptText||'').replace(/\s+/g,' ').trim();
+  if(prompt)return prompt.length>24?prompt.slice(0,24)+'...':prompt;
+  if(vp&&tpl)return vp.name+' - '+tpl.name;
+  if(tpl)return tpl.name;
+  return '未命名视频任务';
+}
+function saveCurrentVideoTask(){
+  const vp=API.vps.get(S.selVP);
+  const tpl=API.tpls.get(S.selTpl);
+  const draft=getVideoApiRequestDraft();
+  const now=Date.now();
+  const record=normalizeStudioTask({
+    id:S.lastTaskId?('task_'+S.lastTaskId):('task_'+now),
+    taskId:S.lastTaskId||'',
+    title:buildStudioTaskTitle(vp,tpl),
+    vp:vp?vp.name:'虚拟人',
+    emoji:vp&&vp.emoji?vp.emoji:'🎬',
+    tpl:tpl?tpl.name:'模板',
+    dur:(draft.effectiveDuration||8)+'s',
+    status:'done',
+    created:new Date(now).toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-'),
+    createdAt:now,
+    videoFile:S.generatedVideoUrl||getVideoFile(),
+    resolution:S.genCfg.resolution,
+    mode:S.genCfg.mode,
+    prompt:(S.promptText||'').trim(),
+    elapsed:S.lastGenElapsed||0
+  });
+  const idx=D.tasks.findIndex(task=>task.id===record.id||(record.taskId&&task.taskId===record.taskId));
+  if(idx>=0)D.tasks[idx]=record;
+  else D.tasks.unshift(record);
+  D.tasks=sortStudioTasks(D.tasks.map(normalizeStudioTask));
+  persistStudioTasks();
+  toast('s','视频已保存到历史任务列表');
+  resetStudioAfterSave();
+  renderStudio();
+}
+function openTaskHistory(){
+  const tasks=API.tasks.list();
+  const body=tasks.length?`<div style="max-height:60vh;overflow:auto"><table><thead><tr><th>标题</th><th>虚拟人</th><th>模板</th><th>时长</th><th>创建时间</th><th>操作</th></tr></thead><tbody>${tasks.map(t=>{const previewTitle=JSON.stringify(t.title||'视频预览');const previewInfo=JSON.stringify((t.vp||'虚拟人')+' · '+(t.tpl||'模板'));const previewSrc=JSON.stringify(t.videoFile||'');return `<tr><td style="max-width:220px"><div style="font-weight:500;color:#111827">${escapeHTML(t.title)}</div><div style="font-size:11px;color:#9ca3af;margin-top:2px">${escapeHTML(t.taskId?('Task ID: '+t.taskId):'本地历史记录')}</div></td><td>${escapeHTML(t.vp)}</td><td>${escapeHTML(t.tpl)}</td><td>${escapeHTML(t.dur)}</td><td>${escapeHTML(t.created)}</td><td><button class="btn btn-o btn-s" onclick='openVideoPreview(${previewTitle},${previewInfo},${previewSrc})'>▶ 预览</button></td></tr>`}).join('')}</tbody></table></div>`:`<div style="padding:36px 0;text-align:center;color:#9ca3af">暂无历史任务，保存一次生成结果后会自动出现在这里。</div>`;
+  oModal('🗂️ 历史生成任务',body,`<button class="btn btn-o" onclick="cModal()">关闭</button>`,true);
+}
+function normalizePublishLog(log,index){
+  const created=log&&log.created?String(log.created):new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-');
+  const createdAt=log&&log.createdAt?Number(log.createdAt):(Date.parse(created.replace(' ','T'))||0);
+  return {
+    id:log&&log.id?String(log.id):'pub_'+Date.now()+'_'+index,
+    taskId:log&&log.taskId?String(log.taskId):'',
+    accountId:log&&log.accountId?String(log.accountId):'',
+    accountName:log&&log.accountName?String(log.accountName):'未指定账号',
+    platform:log&&log.platform?String(log.platform):'xiaohongshu',
+    status:log&&log.status?String(log.status):'published',
+    title:log&&log.title?String(log.title):'未命名发布记录',
+    created,
+    createdAt,
+    publishTime:log&&log.publishTime?String(log.publishTime):created,
+    noteUrl:log&&log.noteUrl?String(log.noteUrl):'',
+    error:log&&log.error?String(log.error):''
+  };
+}
+function upsertPublishLog(log){
+  const normalized=normalizePublishLog(log);
+  const idx=(D.publishLogs||[]).findIndex(item=>String(item.id)===normalized.id);
+  if(idx>=0)D.publishLogs[idx]={...normalizePublishLog(D.publishLogs[idx],idx),...normalized};
+  else D.publishLogs.unshift(normalized);
+  D.publishLogs=sortPublishLogs((D.publishLogs||[]).map(normalizePublishLog));
+  persistPublishLogs();
+  return normalized;
+}
+function formatStudioDateTime(date){
+  const year=date.getFullYear();
+  const month=String(date.getMonth()+1).padStart(2,'0');
+  const day=String(date.getDate()).padStart(2,'0');
+  const hours=String(date.getHours()).padStart(2,'0');
+  const minutes=String(date.getMinutes()).padStart(2,'0');
+  return `${year}-${month}-${day} ${hours}:${minutes}`;
+}
+function getScheduledPublishPlan(){
+  const now=new Date();
+  const minimumTime=new Date(now.getTime()+2*60*60*1000+60*1000);
+  const target=new Date(now);
+  target.setSeconds(0,0);
+  target.setHours(20,0,0,0);
+  if(target.getTime()<=minimumTime.getTime())target.setDate(target.getDate()+1);
+  const todayLabel=new Date().toDateString();
+  return {
+    datetime:formatStudioDateTime(target),
+    label:target.toDateString()===todayLabel?'今晚 20:00':'明晚 20:00'
+  };
+}
+function buildPublishContent(task){
+  const prompt=task&&task.prompt?String(task.prompt).trim():'';
+  if(prompt)return prompt;
+  const lines=[task&&task.title?String(task.title):'视频作品分享'];
+  if(task&&task.vp)lines.push(`虚拟人：${task.vp}`);
+  if(task&&task.tpl)lines.push(`模板：${task.tpl}`);
+  lines.push('由龙虾AI 工作台生成的视频内容，发布结果以接口返回为准。');
+  return lines.join('\n');
+}
+function resolvePublishMediaUrls(task){
+  const raw=task&&task.videoFile?String(task.videoFile).trim():'';
+  if(!raw)return [];
+  if(/^https?:\/\//i.test(raw))return [raw];
+  try{
+    return [new URL(raw,window.location.href).href];
+  }catch(err){
+    return [raw];
+  }
+}
+function humanizePublishError(message){
+  const text=String(message||'').trim();
+  const lower=text.toLowerCase();
+  if(!text)return '未知错误';
+  if(lower.includes('failed to download media'))return '任务视频不可访问，通常是历史任务里只有预览文件名或临时链接已失效，请重新生成并保存后再发布';
+  if(lower.includes('cookie file not found'))return '账号 Cookie 文件不存在，请重新扫码登录该账号';
+  if(lower.includes('cookie 不存在或已过期')||lower.includes('please login first'))return '账号登录状态已失效，请先重新扫码登录';
+  if(lower.includes('scheduled_time is required'))return '定时发布时间缺失，请稍后重试';
+  if(lower.includes('must be greater than current time 2 hours')||lower.includes('必须大于当前时间 2 小时'))return '定时发布时间至少要晚于当前 2 小时，系统已自动顺延到下一个可用时间';
+  if(lower.includes('content_type must be'))return '发布素材类型不正确，请重新生成后再试';
+  return text;
+}
+function normalizeManagedAccount(acc,index){
+  return {
+    id:acc&&acc.id?String(acc.id):'acc_'+Date.now()+'_'+index,
+    platform:acc&&acc.platform?String(acc.platform):'xiaohongshu',
+    nickname:acc&&acc.nickname?String(acc.nickname):'未命名账号',
+    xhs_id:acc&&acc.xhs_id?String(acc.xhs_id):'',
+    avatar:acc&&acc.avatar?String(acc.avatar):(acc&&acc.nickname?String(acc.nickname).charAt(0):'👤'),
+    cookie_status:acc&&acc.cookie_status?String(acc.cookie_status):'unconfigured',
+    cookie_last_check:acc&&acc.cookie_last_check?String(acc.cookie_last_check):'-',
+    fans_count:acc&&acc.fans_count?Number(acc.fans_count):0,
+    following_count:acc&&acc.following_count?Number(acc.following_count):0,
+    notes_count:acc&&acc.notes_count?Number(acc.notes_count):0,
+    likes_collected:acc&&acc.likes_collected?Number(acc.likes_collected):0,
+    group:acc&&acc.group?String(acc.group):'默认分组',
+    remark:acc&&acc.remark?String(acc.remark):'',
+    health_score:acc&&acc.health_score?Number(acc.health_score):0,
+    risk_level:acc&&acc.risk_level?String(acc.risk_level):'low',
+    daily_post_count:acc&&acc.daily_post_count?Number(acc.daily_post_count):0,
+    daily_post_limit:acc&&acc.daily_post_limit?Number(acc.daily_post_limit):3,
+    last_post_time:acc&&acc.last_post_time?String(acc.last_post_time):'',
+    violation_count:acc&&acc.violation_count?Number(acc.violation_count):0,
+    status:acc&&acc.status?String(acc.status):'active',
+    created_at:acc&&acc.created_at?String(acc.created_at):new Date().toISOString().slice(0,10),
+    updated_at:acc&&acc.updated_at?String(acc.updated_at):new Date().toISOString().slice(0,10)
+  };
+}
+function sortManagedAccounts(accounts){
+  return [...accounts].sort((a,b)=>String(a.nickname).localeCompare(String(b.nickname),'zh-Hans-CN'));
+}
+function normalizePublishAccountFromManaged(acc,index){
+  return {
+    id:acc&&acc.id?String(acc.id):'pub_acc_'+Date.now()+'_'+index,
+    platform:'xiaohongshu',
+    nickname:acc&&acc.nickname?String(acc.nickname):'未命名账号',
+    avatar:acc&&acc.avatar?String(acc.avatar):'📕',
+    cookie_status:acc&&acc.cookie_status?String(acc.cookie_status):'unconfigured',
+    fans_count:acc&&acc.fans_count?Number(acc.fans_count):0,
+    notes_count:acc&&acc.notes_count?Number(acc.notes_count):0,
+    group:acc&&acc.group?String(acc.group):'默认分组',
+    last_check:acc&&acc.cookie_last_check?String(acc.cookie_last_check):'-'
+  };
+}
+function syncPublishAccountsFromManaged(){
+  const managed=(D.managedAccounts||[]).map(normalizeManagedAccount).filter(acc=>acc.platform==='xiaohongshu');
+  D.publishAccounts=managed.length?managed.map(normalizePublishAccountFromManaged):DEFAULT_PUBLISH_ACCOUNTS.map(item=>({...item}));
+}
+function mergeManagedAccounts(records,preserveLocal){
+  const map=new Map();
+  if(preserveLocal){
+    (D.managedAccounts||[]).map(normalizeManagedAccount).forEach(acc=>map.set(acc.id,acc));
+  }
+  (records||[]).map(normalizeManagedAccount).forEach(acc=>{
+    const prev=map.get(acc.id)||{};
+    map.set(acc.id,{...prev,...acc});
+  });
+  D.managedAccounts=sortManagedAccounts(Array.from(map.values()).map(normalizeManagedAccount));
+}
+async function fetchManagedAccountsFromBackend(options){
+  try{
+    const resp=await fetch(`${API_BASE}/api/xhs/accounts`);
+    const data=await resp.json();
+    if(data&&data.success&&Array.isArray(data.accounts)){
+      const records=data.accounts.map(acc=>normalizeManagedAccount({
+        id:acc.id,
+        platform:acc.platform||'xiaohongshu',
+        nickname:acc.nickname,
+        xhs_id:acc.xhs_id,
+        avatar:'📕',
+        cookie_status:acc.cookie_status,
+        cookie_last_check:acc.cookie_last_check,
+        fans_count:acc.fans_count,
+        following_count:acc.following_count,
+        notes_count:acc.notes_count,
+        likes_collected:acc.likes_collected,
+        group:acc.group||'默认分组',
+        remark:acc.remark||'扫码登录',
+        health_score:acc.health_score||85,
+        risk_level:acc.risk_level||'low',
+        daily_post_count:acc.daily_post_count||0,
+        daily_post_limit:acc.daily_post_limit||3,
+        last_post_time:acc.last_post_time||'',
+        violation_count:acc.violation_count||0,
+        status:acc.status||'active',
+        created_at:acc.created_at,
+        updated_at:acc.updated_at
+      }));
+      mergeManagedAccounts(records,true);
+      persistManagedAccounts();
+      syncPublishAccountsFromManaged();
+      if(S.page==='account')renderAccount();
+      if(S.page==='publish')renderPublish();
+      return true;
+    }
+  }catch(err){
+    if(!(options&&options.silent))console.warn('拉取后端账号列表失败:',err);
+  }
+  return false;
+}
+function loadManagedAccounts(){
+  try{
+    const raw=window.localStorage.getItem(STUDIO_MANAGED_ACCOUNTS_STORAGE_KEY);
+    if(raw){
+      const parsed=JSON.parse(raw);
+      if(Array.isArray(parsed)&&parsed.length){
+        return sortManagedAccounts(parsed.map(normalizeManagedAccount));
+      }
+    }
+  }catch(err){
+    console.warn('读取账号矩阵数据失败:',err);
+  }
+  return sortManagedAccounts(DEFAULT_MANAGED_ACCOUNTS.map(normalizeManagedAccount));
+}
+function persistManagedAccounts(){
+  try{
+    window.localStorage.setItem(STUDIO_MANAGED_ACCOUNTS_STORAGE_KEY,JSON.stringify(sortManagedAccounts(D.managedAccounts||[])));
+  }catch(err){
+    console.warn('保存账号矩阵数据失败:',err);
+  }
+}
+function accountStatusMeta(status){
+  return status==='valid'?{txt:'🟢 正常托管',bg:'bg-g',border:'#52c41a'}:status==='expiring'?{txt:'🟡 即将过期',bg:'bg-y',border:'#faad14'}:status==='expired'?{txt:'🔴 已失效',bg:'bg-r',border:'#ff4d4f'}:{txt:'⚪ 未托管',bg:'bg-gr',border:'#d1d5db'};
+}
+function accountHealthColor(score){
+  return score>=80?'#52c41a':score>=60?'#faad14':'#ff4d4f';
+}
+function setAccountSearch(value){
+  S.accountSearch=value||'';
+  if(S.page==='account')renderAccount();
+}
+function setAccountStatusFilter(value){
+  S.accountStatusFilter=value||'all';
+  if(S.page==='account')renderAccount();
+}
+async function verifyManagedAccount(id){
+  const idx=(D.managedAccounts||[]).findIndex(acc=>acc.id===id);
+  if(idx<0)return;
+  toast('i','正在验证 Cookie...');
+  try{
+    const resp=await fetch(`${API_BASE}/api/xhs/accounts/${encodeURIComponent(id)}/verify`,{method:'POST'});
+    const data=await resp.json();
+    const acc=normalizeManagedAccount(D.managedAccounts[idx]);
+    const nextStatus=data&&data.status==='valid'?'valid':'expired';
+    D.managedAccounts[idx]={...acc,cookie_status:nextStatus,cookie_last_check:new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-'),health_score:nextStatus==='valid'?Math.max(80,acc.health_score||0):0,updated_at:new Date().toISOString().slice(0,10)};
+    persistManagedAccounts();
+    syncPublishAccountsFromManaged();
+    toast(nextStatus==='valid'?'s':'e',nextStatus==='valid'?'Cookie 状态正常，可继续托管':'Cookie 已过期，请重新扫码登录');
+  }catch(err){
+    toast('w','无法连接后端，暂时无法验证 Cookie');
+  }
+  if(S.page==='account')renderAccount();
+  if(S.page==='publish')renderPublish();
+}
+function openManagedAccountModal(){
+  const body=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">账号昵称</label><input id="ma-name" class="inp" style="width:100%" placeholder="例如：小雅美妆号"></div><div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">小红书号</label><input id="ma-id" class="inp" style="width:100%" placeholder="输入账号ID"></div><div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">账号分组</label><input id="ma-group" class="inp" style="width:100%" placeholder="例如：美妆矩阵"></div><div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">备注</label><input id="ma-remark" class="inp" style="width:100%" placeholder="可选"></div></div><div style="margin-top:12px;padding:12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#6b7280">手动添加会直接写入当前账号矩阵；后续也可以继续通过上方扫码入口完成真实托管，并自动同步到发布中心。</div>`;
+  const foot=`<button class="btn btn-o" onclick="cModal()">取消</button><button class="btn btn-p" onclick="saveManagedAccount()">保存账号</button>`;
+  oModal('＋ 手动添加账号',body,foot);
+}
+function saveManagedAccount(){
+  const nickname=$('ma-name')?$('ma-name').value.trim():'';
+  if(!nickname){toast('w','请输入账号昵称');return}
+  const xhsId=$('ma-id')?$('ma-id').value.trim():'';
+  const record=normalizeManagedAccount({id:'acc_xhs_'+Date.now(),platform:'xiaohongshu',nickname,xhs_id:xhsId,avatar:'🆕',cookie_status:'unconfigured',cookie_last_check:new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-'),fans_count:0,following_count:0,notes_count:0,likes_collected:0,group:$('ma-group')&&$('ma-group').value.trim()?$('ma-group').value.trim():'默认分组',remark:$('ma-remark')?$('ma-remark').value.trim():'',health_score:0,risk_level:'low',daily_post_count:0,daily_post_limit:3,last_post_time:'',violation_count:0,status:'active',created_at:new Date().toISOString().slice(0,10),updated_at:new Date().toISOString().slice(0,10)});
+  mergeManagedAccounts([record],true);
+  persistManagedAccounts();
+  syncPublishAccountsFromManaged();
+  cModal();
+  toast('s','账号已添加到矩阵列表');
+  renderAccount();
+  if(S.page==='publish')renderPublish();
+}
+function removeManagedAccount(id){
+  D.managedAccounts=(D.managedAccounts||[]).filter(acc=>acc.id!==id);
+  persistManagedAccounts();
+  syncPublishAccountsFromManaged();
+  toast('w','已解除托管');
+  renderAccount();
+  if(S.page==='publish')renderPublish();
+}
+function getManagedAccountLoginModalBody(){
+  const message=escapeHTML(S.accountLoginMessage||'');
+  if(S.accountLoginStep==='loading'){
+    return `<div style="text-align:center;padding:36px 0"><div style="font-size:46px;margin-bottom:12px">⏳</div><div style="font-size:14px;color:#6b7280">${message||'正在获取二维码...'}</div></div>`;
+  }
+  if((S.accountLoginStep==='scan'||S.accountLoginStep==='confirming')&&S.accountLoginImage){
+    return `<div style="text-align:center;padding:8px 0"><div style="font-size:14px;color:#374151;margin-bottom:12px">${message||'请使用小红书 App 扫描二维码'}</div><div style="display:inline-block;border:2px solid #e5e7eb;border-radius:12px;padding:8px;background:#fff"><img src="${escapeHTML(S.accountLoginImage)}" alt="小红书登录二维码" style="width:300px;height:auto;border-radius:8px"></div><div style="margin-top:14px;font-size:12px;color:#9ca3af;line-height:1.8">扫码成功后点击下方“确认登录”，系统会自动托管账号并同步到发布中心。</div></div>`;
+  }
+  if(S.accountLoginStep==='success'){
+    return `<div style="text-align:center;padding:36px 0"><div style="font-size:54px;margin-bottom:10px">✅</div><div style="font-size:16px;font-weight:600;color:#16a34a;margin-bottom:8px">${message}</div><div style="font-size:12px;color:#6b7280">账号已托管到当前工作台，可直接用于发布。</div></div>`;
+  }
+  if(S.accountLoginStep==='error'){
+    return `<div style="text-align:center;padding:30px 0"><div style="font-size:52px;margin-bottom:10px">❌</div><div style="font-size:14px;color:#dc2626;line-height:1.8">${message||'二维码获取失败，请重试'}</div></div>`;
+  }
+  return `<div style="text-align:center;padding:24px 0;color:#6b7280">正在初始化扫码登录...</div>`;
+}
+function getManagedAccountLoginModalFooter(){
+  if(S.accountLoginStep==='loading')return `<button class="btn btn-o" onclick="cModal()">取消</button>`;
+  if(S.accountLoginStep==='scan')return `<button class="btn btn-o" onclick="cModal()">关闭</button><button class="btn btn-o" onclick="refreshManagedAccountQRCode()">刷新二维码</button><button class="btn btn-p" onclick="confirmManagedAccountLogin()">我已扫码，确认登录</button>`;
+  if(S.accountLoginStep==='confirming')return `<button class="btn btn-o" onclick="cModal()">关闭</button><button class="btn btn-p" disabled>正在验证登录...</button>`;
+  if(S.accountLoginStep==='success')return `<button class="btn btn-p" onclick="cModal()">完成</button>`;
+  if(S.accountLoginStep==='error')return `<button class="btn btn-o" onclick="cModal()">关闭</button><button class="btn btn-p" onclick="fetchManagedAccountQRCode()">重新获取二维码</button>`;
+  return `<button class="btn btn-o" onclick="cModal()">关闭</button>`;
+}
+function renderManagedAccountLoginModal(){
+  oModal('扫码登录小红书',getManagedAccountLoginModalBody(),getManagedAccountLoginModalFooter());
+}
+async function fetchManagedAccountQRCode(){
+  S.accountLoginStep='loading';
+  S.accountLoginMessage='正在获取二维码...';
+  S.accountLoginImage='';
+  renderManagedAccountLoginModal();
+  try{
+    const resp=await fetch(`${API_BASE}/api/xhs/login/start`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platform:'xiaohongshu'})});
+    const data=await resp.json();
+    if(data&&data.success&&data.qr_image){
+      S.accountLoginSessionId=data.session_id||'';
+      S.accountLoginImage=data.qr_image;
+      S.accountLoginStep='scan';
+      S.accountLoginMessage='请使用小红书 App 扫描下方二维码';
+    }else{
+      S.accountLoginStep='error';
+      S.accountLoginMessage='获取二维码失败：'+escapeHTML((data&&data.error)||'未知错误');
+    }
+  }catch(err){
+    S.accountLoginStep='error';
+    S.accountLoginMessage='无法连接后端服务（localhost:3001），请先确认后端已启动';
+  }
+  renderManagedAccountLoginModal();
+}
+function openManagedAccountLogin(){
+  resetManagedAccountLoginState();
+  S.accountLoginStep='loading';
+  S.accountLoginMessage='正在获取二维码...';
+  renderManagedAccountLoginModal();
+  fetchManagedAccountQRCode();
+}
+async function refreshManagedAccountQRCode(){
+  if(!S.accountLoginSessionId){fetchManagedAccountQRCode();return}
+  S.accountLoginStep='loading';
+  S.accountLoginMessage='正在刷新二维码...';
+  renderManagedAccountLoginModal();
+  try{
+    const resp=await fetch(`${API_BASE}/api/xhs/login/refresh?session_id=${encodeURIComponent(S.accountLoginSessionId)}`,{method:'POST'});
+    const data=await resp.json();
+    if(data&&data.success&&data.qr_image){
+      S.accountLoginSessionId=data.session_id||S.accountLoginSessionId;
+      S.accountLoginImage=data.qr_image;
+      S.accountLoginStep='scan';
+      S.accountLoginMessage='二维码已刷新，请重新扫码';
+    }else{
+      await fetchManagedAccountQRCode();
+      return;
+    }
+  }catch(err){
+    await fetchManagedAccountQRCode();
+    return;
+  }
+  renderManagedAccountLoginModal();
+}
+async function confirmManagedAccountLogin(){
+  if(!S.accountLoginSessionId){fetchManagedAccountQRCode();return}
+  S.accountLoginStep='confirming';
+  S.accountLoginMessage='正在验证登录状态...';
+  renderManagedAccountLoginModal();
+  try{
+    const resp=await fetch(`${API_BASE}/api/xhs/login/confirm?session_id=${encodeURIComponent(S.accountLoginSessionId)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platform:'xiaohongshu'})});
+    const data=await resp.json();
+    if(data&&data.success&&data.status==='logged_in'&&data.account){
+      const record=normalizeManagedAccount({id:data.account.id,platform:'xiaohongshu',nickname:data.account.nickname,xhs_id:data.account.xhs_id||'',avatar:'📕',cookie_status:'valid',cookie_last_check:new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-'),fans_count:data.account.fans_count||0,following_count:0,notes_count:data.account.notes_count||0,likes_collected:data.account.likes_collected||0,group:'默认分组',remark:'扫码登录',health_score:85,risk_level:'low',daily_post_count:0,daily_post_limit:3,last_post_time:'',violation_count:0,status:'active',created_at:new Date().toISOString().slice(0,10),updated_at:new Date().toISOString().slice(0,10)});
+      mergeManagedAccounts([record],true);
+      persistManagedAccounts();
+      syncPublishAccountsFromManaged();
+      S.accountLoginSessionId='';
+      S.accountLoginImage='';
+      S.accountLoginStep='success';
+      S.accountLoginMessage=`已托管账号「${data.account.nickname}」`;
+      renderManagedAccountLoginModal();
+      toast('s',`扫码登录成功：${data.account.nickname}`);
+      fetchManagedAccountsFromBackend({silent:true});
+      setTimeout(()=>{cModal();renderAccount();if(S.page==='publish')renderPublish()},1200);
+      return;
+    }
+    S.accountLoginStep='scan';
+    S.accountLoginMessage='❌ '+((data&&data.message)||'未检测到登录，请先扫码再点确认');
+    toast('w',(data&&data.message)||'未检测到登录状态，请先扫码');
+  }catch(err){
+    S.accountLoginStep='error';
+    S.accountLoginMessage='验证失败，请稍后重试';
+  }
+  renderManagedAccountLoginModal();
+}
+function sortPublishLogs(logs){
+  return [...logs].sort((a,b)=>(Number((b&&b.createdAt)||0)-Number((a&&a.createdAt)||0)));
+}
+function loadPublishLogs(){
+  try{
+    const raw=window.localStorage.getItem(STUDIO_PUBLISH_LOGS_STORAGE_KEY);
+    if(raw){
+      const parsed=JSON.parse(raw);
+      if(Array.isArray(parsed)&&parsed.length){
+        return sortPublishLogs(parsed.map(normalizePublishLog));
+      }
+    }
+  }catch(err){
+    console.warn('读取发布记录失败:',err);
+  }
+  return sortPublishLogs(DEFAULT_PUBLISH_LOGS.map(normalizePublishLog));
+}
+function persistPublishLogs(){
+  try{
+    window.localStorage.setItem(STUDIO_PUBLISH_LOGS_STORAGE_KEY,JSON.stringify(sortPublishLogs(D.publishLogs||[])));
+  }catch(err){
+    console.warn('保存发布记录失败:',err);
+  }
+}
+function getPublishStatusMeta(status){
+  return status==='published'?{txt:'已发布',bg:'bg-g'}:status==='scheduled'?{txt:'待定时',bg:'bg-y'}:status==='publishing'?{txt:'发布中',bg:'bg-b'}:status==='failed'?{txt:'发布失败',bg:'bg-r'}:{txt:'待发布',bg:'bg-gr'};
+}
+function getTaskLatestPublishLog(taskId){
+  return API.publishLogs.list().find(log=>log.taskId===taskId)||null;
+}
+function getTaskPublishability(task){
+  const raw=task&&task.videoFile?String(task.videoFile).trim():'';
+  const mediaUrls=resolvePublishMediaUrls(task);
+  const mediaUrl=mediaUrls[0]||'';
+  return {
+    raw,
+    mediaUrl,
+    canPublish:!!mediaUrl,
+    isRemote:/^https?:\/\//i.test(raw)
+  };
+}
+function selectPublishTask(taskId){
+  S.publishSelTaskId=taskId||'';
+  if(S.page==='publish')renderPublish();
+}
+function togglePublishAccount(accountId){
+  const list=Array.isArray(S.publishSelAccountIds)?[...S.publishSelAccountIds]:[];
+  if(list.includes(accountId))S.publishSelAccountIds=list.filter(id=>id!==accountId);
+  else S.publishSelAccountIds=[...list,accountId];
+  if(S.page==='publish')renderPublish();
+}
+function toggleAllPublishAccounts(){
+  const activeAccountIds=API.publishAccounts.list().filter(acc=>acc.cookie_status==='valid'||acc.cookie_status==='expiring').map(acc=>acc.id);
+  const selectedIds=(Array.isArray(S.publishSelAccountIds)?S.publishSelAccountIds:[]).filter(id=>activeAccountIds.includes(id));
+  S.publishSelAccountIds=selectedIds.length===activeAccountIds.length?[]:activeAccountIds;
+  if(S.page==='publish')renderPublish();
+}
+function selectAllPublishAccounts(){
+  S.publishSelAccountIds=API.publishAccounts.list().filter(acc=>acc.cookie_status==='valid'||acc.cookie_status==='expiring').map(acc=>acc.id);
+  if(S.page==='publish')renderPublish();
+}
+function clearPublishAccounts(){
+  S.publishSelAccountIds=[];
+  if(S.page==='publish')renderPublish();
+}
+async function handlePublishAction(mode){
+  if(S.publishSubmitting){toast('i','真实发布任务正在执行，请稍候');return}
+  const tasks=API.tasks.list().filter(t=>t.status==='done');
+  const task=tasks.find(t=>t.id===S.publishSelTaskId)||tasks[0];
+  const accounts=API.publishAccounts.list().filter(acc=>acc.cookie_status==='valid'||acc.cookie_status==='expiring');
+  const selectedAccounts=accounts.filter(acc=>(S.publishSelAccountIds||[]).includes(acc.id));
+  if(!task){toast('w','暂无可发布的历史任务');return}
+  if(!accounts.length){toast('w','暂无可用发布账号');return}
+  if(!selectedAccounts.length){toast('w','请至少选择一个发布账号');return}
+  const publishability=getTaskPublishability(task);
+  if(!publishability.canPublish){toast('w','当前任务缺少可发布的视频地址，请先重新生成并保存');return}
+  const scheduledPlan=mode==='scheduled'?getScheduledPublishPlan():null;
+  let failedCount=0;
+  let scheduledCount=0;
+  let publishedCount=0;
+  S.publishSubmitting=true;
+  S.publishStatusMessage=`正在通过真实接口发布「${task.title}」`;
+  if(S.page==='publish')renderPublish();
+  try{
+    for(let index=0;index<selectedAccounts.length;index++){
+      const account=selectedAccounts[index];
+      const currentTs=Date.now()+index;
+      const created=formatStudioDateTime(new Date(currentTs));
+      const logId='pub_'+currentTs;
+      const baseLog={
+        id:logId,
+        taskId:task.id,
+        accountId:account.id,
+        accountName:account.nickname,
+        platform:'xiaohongshu',
+        title:task.title,
+        created,
+        createdAt:currentTs,
+        publishTime:mode==='scheduled'&&scheduledPlan?scheduledPlan.datetime:created,
+        noteUrl:'',
+        error:''
+      };
+      upsertPublishLog({...baseLog,status:'publishing'});
+      S.publishStatusMessage=`正在发布到 ${account.nickname}（${index+1}/${selectedAccounts.length}）`;
+      if(S.page==='publish')renderPublish();
+      try{
+        const payload={
+          account_id:account.id,
+          title:task.title,
+          content:buildPublishContent(task),
+          tags:[],
+          media_urls:[publishability.mediaUrl],
+          content_type:'video',
+          publish_mode:mode,
+          scheduled_time:mode==='scheduled'&&scheduledPlan?scheduledPlan.datetime:''
+        };
+        const resp=await fetch(`${API_BASE}/api/xhs/publish`,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(payload)
+        });
+        const data=await resp.json().catch(()=>({success:false,error_message:`发布接口返回了无法解析的响应（HTTP ${resp.status}）`}));
+        if(resp.ok&&data&&data.success){
+          const successStatus=mode==='scheduled'?'scheduled':'published';
+          upsertPublishLog({
+            ...baseLog,
+            status:successStatus,
+            publishTime:mode==='scheduled'&&scheduledPlan?scheduledPlan.datetime:formatStudioDateTime(new Date()),
+            noteUrl:data.xhs_note_url||'',
+            error:''
+          });
+          if(mode==='scheduled')scheduledCount++;
+          else publishedCount++;
+        }else{
+          failedCount++;
+          upsertPublishLog({
+            ...baseLog,
+            status:'failed',
+            publishTime:formatStudioDateTime(new Date()),
+            noteUrl:'',
+            error:humanizePublishError((data&&data.error_message)||(data&&data.message)||`发布接口异常（HTTP ${resp.status}）`)
+          });
+        }
+      }catch(err){
+        failedCount++;
+        upsertPublishLog({
+          ...baseLog,
+          status:'failed',
+          publishTime:formatStudioDateTime(new Date()),
+          noteUrl:'',
+          error:humanizePublishError(err&&err.message?err.message:'无法连接发布服务，请确认后端已启动')
+        });
+      }
+      if(S.page==='publish')renderPublish();
+    }
+  }finally{
+    S.publishSubmitting=false;
+    S.publishStatusMessage='';
+    if(S.page==='publish')renderPublish();
+  }
+  if(mode==='scheduled')toast(failedCount?'w':'s',`真实接口执行完成：${scheduledCount} 个账号已加入定时队列${failedCount?`，${failedCount} 个账号发布失败`:''}`);
+  else toast(failedCount?'w':'s',`真实接口执行完成：${publishedCount} 个账号发布成功${failedCount?`，${failedCount} 个账号发布失败`:''}`);
+}
+D.tasks=loadStudioTasks();
+D.publishLogs=loadPublishLogs();
+D.managedAccounts=loadManagedAccounts();
+syncPublishAccountsFromManaged();
+fetchManagedAccountsFromBackend({silent:true});
+
+// ========== NAV ==========
+function navigateToPublish(taskId){
+  if(taskId)S.publishSelTaskId=taskId;
+  go('publish');
+  toast('i',taskId?'已定位到待发布内容':'跳转发布中心');
+}
+const pgNames={ip:'虚拟人IP管理',persona:'人设库',script:'话术库',style:'风格库',studio:'内容生产工作台',publish:'多平台发布中心',account:'账号矩阵管理',antiban:'防封号/自动分发',comment:'评论互动管理',dash:'数据看板',cluster:'AI节点集群管理'};
+const pgRoutes={ip:'/studio#ip',persona:'/studio#persona',script:'/studio#script',style:'/studio#style',studio:'/studio',publish:'/studio#publish',account:'/studio#account',antiban:'/studio#antiban',comment:'/studio#comment',dash:'/studio#dash',cluster:'/studio#cluster'};
+function syncParentStudioRoute(p){
+  if(window.self===window.top||!window.parent)return;
+  const nextPath=pgRoutes[p]||`/studio#${p}`;
+  try{
+    const currentParentPath=`${window.parent.location.pathname}${window.parent.location.hash}`;
+    if(currentParentPath===nextPath)return;
+  }catch(err){}
+  try{window.parent.postMessage({type:'navigate_parent',path:nextPath,page:p},'*')}catch(err){}
+}
+function go(p){
+  document.querySelectorAll('.ps').forEach(s=>s.classList.remove('ac'));
+  $('pg-'+p).classList.add('ac');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('ac'));
+  const nav=document.querySelector(`.ni[data-p="${p}"]`);if(nav)nav.classList.add('ac');
+  $('bc-t').textContent=pgNames[p]||p;$('pg-t').textContent=pgNames[p]||p;
+  S.page=p;
+  syncParentStudioRoute(p);
+  if(p==='ip')renderIP();
+  if(p==='persona')renderPersona();
+  if(p==='script')renderScript();
+  if(p==='style')renderStyle();
+  if(p==='studio')renderStudio();
+  if(p==='publish')renderPublish();
+  if(p==='account')renderAccount();
+}
+
+// ========== RENDER: 账号矩阵管理 ==========
+function renderAccount(){
+  const accounts=API.managedAccounts.list().filter(acc=>acc.platform==='xiaohongshu');
+  const search=(S.accountSearch||'').trim();
+  const filtered=accounts.filter(acc=>{
+    const matchSearch=!search||acc.nickname.includes(search)||acc.xhs_id.includes(search)||acc.group.includes(search);
+    const matchStatus=S.accountStatusFilter==='all'||acc.cookie_status===S.accountStatusFilter;
+    return matchSearch&&matchStatus;
+  });
+  const stats={
+    total:accounts.length,
+    active:accounts.filter(acc=>acc.cookie_status==='valid').length,
+    expired:accounts.filter(acc=>acc.cookie_status==='expired').length,
+    todayPosts:accounts.reduce((sum,acc)=>sum+Number(acc.daily_post_count||0),0)
+  };
+  let h=`<div class="g4" style="margin-bottom:16px"><div class="sc"><div class="sl">小红书总账号</div><div class="sv">${stats.total}</div><div class="sch up">已恢复账号矩阵内容</div></div><div class="sc"><div class="sl">正常托管</div><div class="sv">${stats.active}</div><div class="sch up">Cookie 可继续使用</div></div><div class="sc"><div class="sl">登录失效</div><div class="sv">${stats.expired}</div><div class="sch dn">建议重新扫码登录</div></div><div class="sc"><div class="sl">今日已发布</div><div class="sv">${stats.todayPosts}</div><div class="sch up">来自账号发文统计</div></div></div>`;
+  h+=`<div class="cd" style="padding:14px 20px"><div class="fb" style="gap:12px;flex-wrap:wrap"><div style="display:flex;gap:10px;flex-wrap:wrap"><input class="inp inp-s" placeholder="搜索账号昵称 / 小红书号 / 分组..." style="width:280px" value="${escapeHTML(S.accountSearch||'')}" oninput="setAccountSearch(this.value)"><select class="inp" style="width:150px" onchange="setAccountStatusFilter(this.value)"><option value="all"${S.accountStatusFilter==='all'?' selected':''}>全部状态</option><option value="valid"${S.accountStatusFilter==='valid'?' selected':''}>🟢 正常托管</option><option value="expiring"${S.accountStatusFilter==='expiring'?' selected':''}>🟡 即将过期</option><option value="expired"${S.accountStatusFilter==='expired'?' selected':''}>🔴 已失效</option><option value="unconfigured"${S.accountStatusFilter==='unconfigured'?' selected':''}>⚪ 未托管</option></select></div><div style="display:flex;gap:8px"><button class="btn btn-p" onclick="openManagedAccountLogin()">📱 扫码登录小红书</button><button class="btn btn-o" onclick="openManagedAccountModal()">＋ 手动添加</button></div></div></div>`;
+  if(!filtered.length){
+    h+=`<div class="cd" style="text-align:center;padding:56px 20px;color:#9ca3af">👥 当前筛选条件下暂无账号，试试清空搜索或手动添加账号。</div>`;
+    $('pg-account').innerHTML=h;
+    return;
+  }
+  h+=`<div class="g3">`;
+  filtered.forEach(acc=>{
+    const meta=accountStatusMeta(acc.cookie_status);
+    const riskMeta=acc.risk_level==='low'?'bg-g':acc.risk_level==='medium'?'bg-y':'bg-r';
+    h+=`<div class="cd" style="padding:18px;border-left:4px solid ${meta.border}"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div style="width:52px;height:52px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:24px">${escapeHTML(acc.avatar)}</div><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600;color:#111827">${escapeHTML(acc.nickname)}</div><div style="font-size:12px;color:#6b7280;margin-top:2px">小红书号：${escapeHTML(acc.xhs_id||'-')}</div></div><span class="bg ${meta.bg}" style="white-space:nowrap">${meta.txt}</span></div><div class="g4" style="gap:8px;margin-bottom:12px"><div class="sc" style="padding:10px"><div class="sl">粉丝</div><div class="sv" style="font-size:18px">${fmtFans(acc.fans_count)}</div></div><div class="sc" style="padding:10px"><div class="sl">笔记</div><div class="sv" style="font-size:18px">${acc.notes_count}</div></div><div class="sc" style="padding:10px"><div class="sl">获赞收藏</div><div class="sv" style="font-size:18px">${fmtFans(acc.likes_collected)}</div></div><div class="sc" style="padding:10px"><div class="sl">今日发布</div><div class="sv" style="font-size:18px">${acc.daily_post_count}/${acc.daily_post_limit}</div></div></div><div style="margin-bottom:10px"><div class="fb" style="font-size:12px;margin-bottom:4px"><span>健康评分</span><span style="font-weight:600;color:${accountHealthColor(acc.health_score)}">${acc.health_score>0?acc.health_score+' 分':'--'}</span></div><div class="pb"><span style="width:${Math.max(0,Math.min(acc.health_score,100))}%;background:${accountHealthColor(acc.health_score)}"></span></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><span class="bg bg-gr">${escapeHTML(acc.group)}</span><span class="bg ${riskMeta}">风险：${escapeHTML(acc.risk_level)}</span>${acc.violation_count>0?`<span class="bg bg-r">违规 ${acc.violation_count} 次</span>`:''}</div><div style="font-size:11px;color:#6b7280;line-height:1.8;margin-bottom:12px">上次验证：${escapeHTML(acc.cookie_last_check)}${acc.last_post_time?`<br>最近发布：${escapeHTML(acc.last_post_time)}`:''}${acc.remark?`<br>备注：${escapeHTML(acc.remark)}`:''}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-o btn-s" onclick="verifyManagedAccount('${acc.id}')">验证 Cookie</button><button class="btn btn-o btn-s" onclick="openManagedAccountLogin()">重新扫码</button><button class="btn btn-er btn-s" onclick="removeManagedAccount('${acc.id}')">解除托管</button></div></div>`;
+  });
+  h+=`</div>`;
+  $('pg-account').innerHTML=h;
+}
+
+// ========== RENDER: 虚拟人IP管理 ==========
+function renderIP(filter=''){
+  const vps=API.vps.list().filter(v=>!filter||v.name.toLowerCase().includes(filter.toLowerCase())||v.cat.includes(filter));
+  let h=`<div class="cd" style="padding:14px 20px"><div class="fb"><input class="inp inp-s" placeholder="搜索虚拟人..." style="width:280px" oninput="renderIP(this.value)"><button class="btn btn-p" onclick="openNewVP()">＋ 新建虚拟人</button></div></div>`;
+  h+=`<div class="g3">`;
+  vps.forEach(v=>{
+    const hasPhoto=v.photos&&v.photos.length>0;
+    const avatarHtml=hasPhoto?`<img src="${v.photos[0]}" style="width:100px;height:100px;border-radius:16px;object-fit:cover;margin:0 auto 12px;display:block">`:`<div style="width:100px;height:100px;border-radius:16px;background:linear-gradient(135deg,${v.gradient});margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:40px">${v.emoji}</div>`;
+    h+=`<div class="cd" style="text-align:center;padding:24px 16px">
+      ${avatarHtml}
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:6px">${v.name}</h3>
+      <span class="bg bg-b">${v.cat}</span>
+      <div style="margin:8px 0"><span class="sd ${statusDot(v.status)}"></span><span style="font-size:12px;color:${v.status==='running'?'#16a34a':'#d97706'}">${statusTxt(v.status)}</span></div>
+      <div style="font-size:12px;color:#6b7280;margin-bottom:12px">粉丝 ${fmtFans(v.stats.fans)} · 视频 ${v.stats.videos}</div>
+      <div style="display:flex;gap:6px;justify-content:center">
+        <button class="btn btn-o btn-s" onclick="editVP('${v.id}')">编辑</button>
+        <button class="btn btn-p btn-s" onclick="detailVP('${v.id}')">详情</button>
+        <button class="btn btn-er btn-s" onclick="if(confirm('确定删除 ${v.name}？')){API.vps.del('${v.id}');renderIP();toast('w','已删除')}">删除</button>
+      </div></div>`;
+  });
+  h+=`</div>`;
+  $('pg-ip').innerHTML=h;
+}
+function openNewVP(){
+  const scenes=['美妆博主','数码测评','生活好物','知识科普','潮流穿搭','美食探店','运动健身','旅行生活'];
+  const ps=API.personas.list();
+  let b=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">虚拟人名称 *</label><input id="nv-name" class="inp" style="width:100%" placeholder="输入名称..."></div>
+    <div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">领域标签</label><select id="nv-cat" class="inp" style="width:100%">${scenes.map(s=>`<option>${s}</option>`).join('')}</select></div>
+    <div style="grid-column:span 2"><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">绑定人设</label><select id="nv-persona" class="inp" style="width:100%"><option value="">请选择人设...</option>${ps.map(p=>`<option value="${p.id}">${p.name} (${p.scene})</option>`).join('')}</select></div>
+    <div style="grid-column:span 2"><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">形象照片上传</label><div style="border:2px dashed #d1d5db;border-radius:8px;padding:30px;text-align:center;color:#9ca3af;cursor:pointer" onclick="toast('i','照片上传接口预留，后端对接后可用')">📷 点击上传或拖放多角度照片<br><span style="font-size:11px">至少3张不同角度照片，用于虚拟人视频驱动</span></div></div>
+  </div>`;
+  let f=`<button class="btn btn-o" onclick="cModal()">取消</button><button class="btn btn-p" onclick="saveNewVP()">创建</button>`;
+  oModal('＋ 新建虚拟人',b,f);
+}
+function saveNewVP(){
+  const name=$('nv-name')?$('nv-name').value.trim():'';
+  if(!name){toast('w','请输入虚拟人名称');return}
+  const emojis=['👩','👨','👧','🧑','👦','👩‍🦰'];
+  API.vps.create({name,emoji:emojis[Math.floor(Math.random()*emojis.length)],cat:$('nv-cat').value,gradient:'#c4b5fd,#a78bfa',status:'configuring',persona_id:$('nv-persona').value,style_id:'',platforms:[],stats:{fans:0,videos:0,avgPlay:0,interact:0},voice:{id:'cosyvoice_female_01',speed:1.0,emotion:'cheerful'},created:new Date().toISOString().slice(0,10)});
+  cModal();toast('s','虚拟人创建成功！');renderIP();
+}
+function detailVP(id){
+  const v=API.vps.get(id);if(!v)return;
+  const p=API.personas.get(v.persona_id);
+  const hasPhoto=v.photos&&v.photos.length>0;
+  const detailAvatar=hasPhoto?`<img src="${v.photos[0]}" style="width:140px;height:140px;border-radius:20px;object-fit:cover;margin:0 auto 12px;display:block">`:`<div style="width:140px;height:140px;border-radius:20px;background:linear-gradient(135deg,${v.gradient});margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:56px">${v.emoji}</div>`;
+  let b=`<div style="display:flex;gap:24px">
+    <div style="width:180px;text-align:center">
+      ${detailAvatar}
+      <span class="bg bg-b">${v.cat}</span>
+      <div style="margin-top:8px"><span class="sd ${statusDot(v.status)}"></span><span style="font-size:12px">${statusTxt(v.status)}</span></div>
+    </div>
+    <div style="flex:1">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px">
+        <div><span style="color:#6b7280">名称</span><div style="font-weight:600;margin-top:2px">${v.name}</div></div>
+        <div><span style="color:#6b7280">标签</span><div style="font-weight:600;margin-top:2px">${v.cat}</div></div>
+        <div><span style="color:#6b7280">总粉丝</span><div style="font-weight:700;color:var(--pri);margin-top:2px">${fmtFans(v.stats.fans)}</div></div>
+        <div><span style="color:#6b7280">总视频</span><div style="font-weight:600;margin-top:2px">${v.stats.videos}</div></div>
+        <div><span style="color:#6b7280">绑定人设</span><div style="font-weight:600;margin-top:2px">${p?p.name:'未绑定'}</div></div>
+        <div><span style="color:#6b7280">配音</span><div style="font-weight:600;margin-top:2px">${v.voice.id.replace('cosyvoice_','').replace('_',' ')} · ${v.voice.speed}x</div></div>
+        <div><span style="color:#6b7280">覆盖平台</span><div style="margin-top:2px">${v.platforms.length?v.platforms.map(p=>`<span class="bg bg-b" style="margin:1px">${p}</span>`).join(''):'未配置'}</div></div>
+        <div><span style="color:#6b7280">创建时间</span><div style="font-weight:600;margin-top:2px">${v.created}</div></div>
+      </div>
+    </div></div>
+  <div style="margin-top:16px"><div class="ct">📸 形象照片库</div>
+  <div style="display:flex;gap:8px">
+    ${hasPhoto?v.photos.map((p,i)=>{const labels=['正面照','侧面45°','正面特写'];return`<img src="${p}" style="width:80px;height:80px;border-radius:8px;object-fit:cover;cursor:pointer;border:2px solid transparent;transition:all .2s" onmouseover="this.style.borderColor='var(--pri)'" onmouseout="this.style.borderColor='transparent'" onclick="toast('i','查看${labels[i]||'照片'+(i+1)}')">`;}).join(''):`${['正面照','左侧45°','右侧45°'].map(a=>`<div style="width:80px;height:80px;border-radius:8px;background:#f3f4f6;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;color:#9ca3af;cursor:pointer" onclick="toast('i','查看${a}')">📷<span style="font-size:10px;margin-top:2px">${a}</span></div>`).join('')}`}
+    <div style="width:80px;height:80px;border-radius:8px;border:2px dashed #d1d5db;display:flex;align-items:center;justify-content:center;color:#9ca3af;cursor:pointer;font-size:12px" onclick="toast('i','上传接口预留')">+ 上传</div>
+  </div></div>
+  <div style="margin-top:16px"><div class="ct">📊 数据概览</div>
+  <div class="g4">
+    <div class="sc"><div class="sl">总粉丝</div><div class="sv" style="color:var(--pri)">${fmtFans(v.stats.fans)}</div></div>
+    <div class="sc"><div class="sl">总视频</div><div class="sv">${v.stats.videos}</div></div>
+    <div class="sc"><div class="sl">平均播放</div><div class="sv">${fmtFans(v.stats.avgPlay)}</div></div>
+    <div class="sc"><div class="sl">平均互动</div><div class="sv">${fmtFans(v.stats.interact)}</div></div>
+  </div></div>`;
+  oModal(v.name+' · 详情',b,`<button class="btn btn-o" onclick="cModal()">关闭</button><button class="btn btn-p" onclick="cModal();editVP('${v.id}')">编辑</button>`,true);
+}
+function editVP(id){
+  const v=API.vps.get(id);if(!v)return;
+  const scenes=['美妆博主','数码测评','生活好物','知识科普','潮流穿搭','美食探店','运动健身','旅行生活'];
+  let b=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">名称</label><input id="ev-name" class="inp" style="width:100%" value="${v.name}"></div>
+    <div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">标签</label><select id="ev-cat" class="inp" style="width:100%">${scenes.map(s=>`<option${s===v.cat?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">配音音色</label><select id="ev-voice" class="inp" style="width:100%"><option>cosyvoice_female_01 (女声温柔)</option><option>cosyvoice_female_02 (女声活泼)</option><option>cosyvoice_male_01 (男声沉稳)</option><option>cosyvoice_male_02 (男声阳光)</option></select></div>
+    <div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">语速</label><input type="range" min="0.5" max="2" step="0.1" value="${v.voice.speed}" style="width:100%;margin-top:8px"></div>
+  </div>`;
+  oModal('✏️ 编辑 '+v.name,b,`<button class="btn btn-o" onclick="cModal()">取消</button><button class="btn btn-p" onclick="API.vps.update('${v.id}',{name:$('ev-name').value,cat:$('ev-cat').value});cModal();toast('s','已保存');renderIP()">保存</button>`);
+}
+
+// ========== RENDER: 人设库 ==========
+function renderPersona(sceneFilter='全部'){
+  const ps=API.personas.list().filter(p=>sceneFilter==='全部'||p.scene===sceneFilter);
+  const scenes=['全部','电商带货','数码测评','探店种草','知识科普','美食探店','日常生活'];
+  let h=`<div class="cd" style="padding:14px 20px"><div class="fb"><div class="tabs" style="margin-bottom:0;border:none">${scenes.map(s=>`<div class="tab${s===sceneFilter?' ac':''}" onclick="renderPersona('${s}')">${s}</div>`).join('')}</div><button class="btn btn-p" onclick="toast('i','新建人设 — 接口预留')">＋ 新建人设</button></div></div>`;
+  ps.forEach(p=>{
+    const colorMap={'电商带货':'#ef4444','数码测评':'#2563eb','探店种草':'#16a34a','知识科普':'#9333ea','美食探店':'#f59e0b'};
+    h+=`<div class="cd" style="border-left:4px solid ${colorMap[p.scene]||'#6b7280'};padding:16px 20px">
+      <div class="fb">
+        <div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:4px">${p.name}</div>
+          <div style="display:flex;gap:4px;margin-bottom:6px"><span class="bg bg-b">${p.scene}</span>${p.tags.map(t=>`<span class="bg bg-gr">${t}</span>`).join('')}</div>
+          <div style="font-size:13px;color:#6b7280;margin-bottom:6px">${p.desc}</div>
+          <div style="font-size:12px;color:#9ca3af">语气：${p.tone} · 绑定IP：${p.bindIps.length?p.bindIps.map(id=>{const v=API.vps.get(id);return v?v.name:'未知'}).join('、'):'无'}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button class="btn btn-o btn-s" onclick="viewPersona('${p.id}')">查看Prompt</button>
+          <button class="btn btn-p btn-s" onclick="editPersona('${p.id}')">编辑</button>
+        </div>
+      </div></div>`;
+  });
+  $('pg-persona').innerHTML=h;
+}
+function viewPersona(id){
+  const p=API.personas.get(id);if(!p)return;
+  let b=`<div style="margin-bottom:16px">
+    <div style="display:flex;gap:4px;margin-bottom:8px"><span class="bg bg-b">${p.scene}</span>${p.tags.map(t=>`<span class="bg bg-gr">${t}</span>`).join('')}</div>
+    <div style="font-size:13px;color:#6b7280;margin-bottom:12px">${p.desc}</div>
+  </div>
+  <div style="margin-bottom:16px"><div class="ct">🤖 System Prompt</div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px;font-size:13px;line-height:1.8;color:#334155;white-space:pre-wrap">${p.prompt}</div></div>
+  <div style="margin-bottom:16px"><div class="ct">🎭 语气风格</div><div style="font-size:13px;color:#374151">${p.tone}</div></div>
+  <div style="margin-bottom:16px"><div class="ct">🚫 禁用词</div><div style="display:flex;gap:4px;flex-wrap:wrap">${p.forbidden.map(w=>`<span style="padding:2px 8px;background:#fef2f2;color:#dc2626;border-radius:4px;font-size:12px;border:1px solid #fecaca">${w}</span>`).join('')}</div></div>
+  <div><div class="ct">💬 示例台词</div>${p.examples.map((e,i)=>`<div style="padding:8px 12px;background:#f9fafb;border-radius:6px;margin-bottom:6px;font-size:13px;color:#374151;border-left:3px solid var(--pri)">「${e}」</div>`).join('')}</div>`;
+  oModal(p.name+' · 人设详情',b,`<button class="btn btn-o" onclick="cModal()">关闭</button><button class="btn btn-p" onclick="cModal();editPersona('${id}')">编辑</button>`,true);
+}
+function editPersona(id){
+  const p=API.personas.get(id);if(!p)return;
+  const scenes=['电商带货','直播互动','探店种草','日常生活','知识科普','数码测评','美食探店'];
+  let b=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">人设名称</label><input class="inp" style="width:100%" value="${p.name}"></div>
+    <div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">适用场景</label><select class="inp" style="width:100%">${scenes.map(s=>`<option${s===p.scene?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div style="grid-column:span 2"><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">人设描述</label><textarea class="inp" style="width:100%;min-height:60px">${p.desc}</textarea></div>
+    <div style="grid-column:span 2"><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">System Prompt（给LLM的系统提示词）</label><textarea class="inp" style="width:100%;min-height:120px;font-family:monospace;font-size:12px">${p.prompt}</textarea></div>
+    <div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">语气风格</label><input class="inp" style="width:100%" value="${p.tone}"></div>
+    <div><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">性格标签</label><input class="inp" style="width:100%" value="${p.tags.join('、')}"></div>
+    <div style="grid-column:span 2"><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">禁用词（逗号分隔）</label><input class="inp" style="width:100%" value="${p.forbidden.join('、')}"></div>
+    <div style="grid-column:span 2"><label style="font-size:13px;font-weight:500;display:block;margin-bottom:4px">示例台词（每行一条）</label><textarea class="inp" style="width:100%;min-height:80px">${p.examples.join('\n')}</textarea></div>
+  </div>`;
+  oModal('✏️ 编辑人设 · '+p.name,b,`<button class="btn btn-o" onclick="cModal()">取消</button><button class="btn btn-p" onclick="cModal();toast('s','人设已保存');renderPersona()">保存</button>`,true);
+}
+
+// ========== RENDER: 话术库 ==========
+function renderScript(sceneFilter='全部',typeFilter='全部'){
+  const scenes=['全部','电商带货','直播互动','探店种草','日常生活','通用'];
+  const ss=API.scripts.list().filter(s=>(sceneFilter==='全部'||s.scene===sceneFilter)&&(typeFilter==='全部'||s.type===typeFilter));
+  const types=[...new Set(D.scripts.map(s=>s.type))];
+  let h=`<div class="cd" style="padding:14px 20px"><div class="fb"><div class="tabs" style="margin-bottom:0;border:none">${scenes.map(s=>`<div class="tab${s===sceneFilter?' ac':''}" onclick="renderScript('${s}')">${s}</div>`).join('')}</div><button class="btn btn-p" onclick="toast('i','新建话术 — 接口预留')">＋ 新建话术</button></div></div>`;
+  h+=`<div style="display:flex;gap:16px">`;
+  // 左侧分类
+  h+=`<div style="width:180px;flex-shrink:0"><div class="cd" style="padding:12px"><div style="font-size:12px;font-weight:600;color:#6b7280;margin-bottom:8px">📂 话术分类</div>`;
+  const typeGroups={};D.scripts.forEach(s=>{if(!typeGroups[s.scene])typeGroups[s.scene]=[];if(!typeGroups[s.scene].includes(s.type))typeGroups[s.scene].push(s.type)});
+  Object.keys(typeGroups).forEach(scene=>{
+    h+=`<div style="margin-bottom:8px"><div style="font-size:12px;font-weight:500;color:#374151;padding:4px 0">${scene}</div>`;
+    typeGroups[scene].forEach(t=>{h+=`<div style="font-size:12px;color:#6b7280;padding:3px 8px;cursor:pointer;border-radius:4px;transition:all .2s" onmouseover="this.style.background='#eff6ff';this.style.color='#2563eb'" onmouseout="this.style.background='';this.style.color='#6b7280'" onclick="renderScript('${scene}','${t}')">${t}</div>`});
+    h+=`</div>`;
+  });
+  h+=`</div></div>`;
+  // 右侧话术列表
+  h+=`<div style="flex:1">`;
+  ss.forEach(s=>{
+    const stars='★'.repeat(Math.floor(s.rating))+'☆'.repeat(5-Math.floor(s.rating));
+    h+=`<div class="cd" style="padding:14px 18px">
+      <div class="fb" style="margin-bottom:8px">
+        <div><span style="font-weight:600;font-size:14px">${s.name}</span></div>
+        <div style="display:flex;gap:4px"><span class="bg bg-b">${s.scene}</span><span class="bg bg-gr">${s.type}</span></div>
+      </div>
+      <div style="font-size:13px;color:#374151;line-height:1.7;margin-bottom:8px;background:#f8fafc;padding:10px;border-radius:6px">${hlVars(s.content)}</div>
+      <div class="fb">
+        <div style="font-size:11px;color:#9ca3af">使用 ${s.usage} 次 · <span style="color:#f59e0b">${stars}</span> ${s.rating}</div>
+        <div style="display:flex;gap:4px">
+          ${s.vars.length?`<span style="font-size:11px;color:#6b7280">变量：${s.vars.map(v=>`<span class="var-hl">{${v}}</span>`).join(' ')}</span>`:''}
+          <button class="btn btn-o btn-s" onclick="toast('i','编辑话术 — 接口预留')">编辑</button>
+        </div>
+      </div></div>`;
+  });
+  h+=`</div></div>`;
+  $('pg-script').innerHTML=h;
+}
+
+// ========== RENDER: 风格库 ==========
+function renderStyle(){
+  const ss=API.styles.list();
+  let h=`<div class="cd" style="padding:14px 20px"><div class="fb"><span style="font-size:13px;color:#6b7280">共 ${ss.length} 个风格模板</span><button class="btn btn-p" onclick="toast('i','新建风格 — 接口预留')">＋ 新建风格</button></div></div>`;
+  h+=`<div class="g3">`;
+  ss.forEach(s=>{
+    h+=`<div class="cd" style="padding:0;overflow:hidden">
+      <div style="height:8px;background:linear-gradient(90deg,${s.gradient})"></div>
+      <div style="padding:16px">
+        <div style="font-size:15px;font-weight:600;margin-bottom:4px">${s.name}</div>
+        <span class="bg bg-b" style="margin-bottom:10px;display:inline-block">${s.cat}</span>
+        <div style="font-size:12px;margin-bottom:10px">
+          <div class="ct" style="font-size:12px;margin-bottom:6px">🎨 视觉参数</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;color:#6b7280">
+            <span>色调：${s.visual.tone}</span><span>滤镜：${s.visual.filter}</span>
+            <span>字幕：${s.visual.subtitle}</span><span>转场：${s.visual.transition}</span>
+            <span>BGM：${s.visual.bgm}</span><span>封面：${s.visual.thumbnail}</span>
+          </div>
+        </div>
+        <div style="font-size:12px">
+          <div class="ct" style="font-size:12px;margin-bottom:6px">🎤 配音参数</div>
+          <div style="color:#6b7280">音色：${s.voice.id.replace('cosyvoice_','').replace('_',' ')} · 语速：${s.voice.speed[0]}-${s.voice.speed[1]}x · 情感：${s.voice.emotion}</div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:#9ca3af">使用 ${s.usage} 次</div>
+      </div></div>`;
+  });
+  h+=`</div>`;
+  $('pg-style').innerHTML=h;
+}
+
+// ========== RENDER: 多平台发布中心 ==========
+function renderPublish(){
+  const tasks=API.tasks.list().filter(t=>t.status==='done');
+  const accounts=API.publishAccounts.list();
+  const activeAccounts=accounts.filter(acc=>acc.cookie_status==='valid'||acc.cookie_status==='expiring');
+  const logs=API.publishLogs.list();
+  const publishedCount=logs.filter(log=>log.status==='published').length;
+  const scheduledCount=logs.filter(log=>log.status==='scheduled').length;
+  const failedCount=logs.filter(log=>log.status==='failed').length;
+  const selectedTask=tasks.find(t=>t.id===S.publishSelTaskId)||tasks[0]||null;
+  if(selectedTask&&!S.publishSelTaskId)S.publishSelTaskId=selectedTask.id;
+  const validSelectedAccountIds=(Array.isArray(S.publishSelAccountIds)?S.publishSelAccountIds:[]).filter(id=>activeAccounts.some(acc=>acc.id===id));
+  if(!validSelectedAccountIds.length&&activeAccounts.length){
+    S.publishSelAccountIds=activeAccounts.map(acc=>acc.id);
+  }else if(validSelectedAccountIds.length!==(Array.isArray(S.publishSelAccountIds)?S.publishSelAccountIds.length:0)){
+    S.publishSelAccountIds=validSelectedAccountIds;
+  }
+  const selectedAccounts=activeAccounts.filter(acc=>(S.publishSelAccountIds||[]).includes(acc.id));
+  const selectedAccountNames=selectedAccounts.map(acc=>acc.nickname);
+  const isAllAccountsSelected=activeAccounts.length>0&&selectedAccounts.length===activeAccounts.length;
+  const selectedAccountSummary=isAllAccountsSelected?`所有账号（共 ${activeAccounts.length} 个）`:selectedAccounts.length?escapeHTML(selectedAccountNames.join('、')):'未选择';
+  const scheduledPlan=getScheduledPublishPlan();
+  const publishBusy=!!S.publishSubmitting;
+  const publishStatusMessage=S.publishStatusMessage||'正在调用真实发布接口...';
+
+  let h=`<div class="g4" style="margin-bottom:16px">
+    <div class="sc"><div class="sl">待发布历史任务</div><div class="sv">${tasks.length}</div><div class="sch up">来自内容生产工作台已保存作品</div></div>
+    <div class="sc"><div class="sl">可用发布账号</div><div class="sv">${activeAccounts.length}</div><div class="sch up">小红书账号可直接投放</div></div>
+    <div class="sc"><div class="sl">今日已发布</div><div class="sv">${publishedCount}</div><div class="sch up">已进入发布记录</div></div>
+    <div class="sc"><div class="sl">待定时 / 失败</div><div class="sv">${scheduledCount}/${failedCount}</div><div class="sch dn">定时队列与异常提醒</div></div>
+  </div>`;
+
+  h+=`<div style="display:grid;grid-template-columns:1.25fr .95fr;gap:16px;align-items:start">`;
+  h+=`<div>
+    <div class="cd">
+      <div class="fb" style="margin-bottom:12px"><div class="ct" style="margin-bottom:0">📦 待发布内容</div><div style="font-size:12px;color:#6b7280">从“历史生成任务”自动汇聚，可直接投放到发布中心</div></div>`;
+  if(!tasks.length){
+    h+=`<div style="padding:40px 0;text-align:center;color:#9ca3af">暂无可发布内容，请先在内容生产工作台保存视频到任务列表。</div>`;
+  }else{
+    h+=`<div class="g2">`;
+    tasks.forEach(task=>{
+      const meta=getPublishStatusMeta((getTaskLatestPublishLog(task.id)||{}).status||'pending');
+      const previewTitle=JSON.stringify(task.title||'视频预览');
+      const previewInfo=JSON.stringify((task.vp||'虚拟人')+' · '+(task.tpl||'模板'));
+      const previewSrc=JSON.stringify(task.videoFile||'');
+      h+=`<div class="cd sel-card${selectedTask&&selectedTask.id===task.id?' selected':''}" style="padding:14px;margin-bottom:0">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="width:90px;height:140px;border-radius:10px;overflow:hidden;background:#111827;flex-shrink:0;position:relative;cursor:pointer" onclick='openVideoPreview(${previewTitle},${previewInfo},${previewSrc})'>
+            <video style="width:100%;height:100%;object-fit:cover" muted playsinline src="${escapeHTML(task.videoFile||'')}"></video>
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:8px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:10px">▶ 预览</div>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div class="fb" style="align-items:flex-start;gap:8px"><div style="font-size:14px;font-weight:600;color:#111827;line-height:1.6">${escapeHTML(task.title)}</div><span class="bg ${meta.bg}" style="white-space:nowrap">${meta.txt}</span></div>
+            <div style="font-size:12px;color:#6b7280;line-height:1.9;margin-top:6px">${escapeHTML(task.vp)} · ${escapeHTML(task.tpl)}<br>${escapeHTML(task.dur)} · ${escapeHTML(task.resolution||'1080x1920')}<br>创建于 ${escapeHTML(task.created)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-o btn-s" onclick='openVideoPreview(${previewTitle},${previewInfo},${previewSrc})'>▶ 预览</button><button class="btn btn-p btn-s" onclick="selectPublishTask('${task.id}')">选择发布</button></div>
+          </div>
+        </div>
+      </div>`;
+    });
+    h+=`</div>`;
+  }
+  h+=`</div>
+    <div class="cd" style="margin-top:16px">
+      <div class="fb" style="margin-bottom:12px"><div class="ct" style="margin-bottom:0">📋 发布记录</div><button class="btn btn-o btn-s" onclick="renderPublish()">刷新</button></div>`;
+  if(!logs.length){
+    h+=`<div style="padding:32px 0;text-align:center;color:#9ca3af">暂无发布记录</div>`;
+  }else{
+    h+=logs.slice(0,6).map(log=>{const meta=getPublishStatusMeta(log.status);return `<div style="padding:12px 0;border-bottom:1px solid #f3f4f6"><div class="fb" style="align-items:flex-start;gap:10px"><div><div style="font-size:13px;font-weight:600;color:#111827">${escapeHTML(log.title)}</div><div style="font-size:12px;color:#6b7280;margin-top:4px">${escapeHTML(log.accountName)} · ${escapeHTML(log.publishTime||log.created)}</div>${log.noteUrl?`<div style="font-size:11px;margin-top:4px"><a href="${escapeHTML(log.noteUrl)}" target="_blank" rel="noreferrer" style="color:#2563eb">查看原文</a></div>`:''}${log.error?`<div style="font-size:11px;color:#dc2626;margin-top:4px">${escapeHTML(log.error)}</div>`:''}</div><span class="bg ${meta.bg}">${meta.txt}</span></div></div>`}).join('');
+  }
+  h+=`</div></div>`;
+
+  h+=`<div>
+    <div class="cd">
+      <div class="ct">🚀 发布操作台</div>`;
+  if(!selectedTask){
+    h+=`<div style="padding:36px 0;text-align:center;color:#9ca3af">请先从左侧选择一个历史任务。</div>`;
+  }else{
+    const selectedPreviewTitle=JSON.stringify(selectedTask.title||'视频预览');
+    const selectedPreviewInfo=JSON.stringify((selectedTask.vp||'虚拟人')+' · '+(selectedTask.tpl||'模板'));
+    const selectedPreviewSrc=JSON.stringify(selectedTask.videoFile||'');
+    const selectedTaskPublishability=getTaskPublishability(selectedTask);
+    h+=`<div style="display:flex;gap:12px;margin-bottom:14px">
+      <div style="width:110px;height:168px;border-radius:12px;overflow:hidden;background:#111827;flex-shrink:0;cursor:pointer" onclick='openVideoPreview(${selectedPreviewTitle},${selectedPreviewInfo},${selectedPreviewSrc})'><video style="width:100%;height:100%;object-fit:cover" muted playsinline src="${escapeHTML(selectedTask.videoFile||'')}"></video></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:15px;font-weight:600;color:#111827;line-height:1.6">${escapeHTML(selectedTask.title)}</div>
+        <div style="font-size:12px;color:#6b7280;line-height:1.9;margin-top:6px">虚拟人：${escapeHTML(selectedTask.vp)}<br>模板：${escapeHTML(selectedTask.tpl)}<br>时长：${escapeHTML(selectedTask.dur)} · 分辨率：${escapeHTML(selectedTask.resolution||'1080x1920')}</div>
+        <div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:${selectedTaskPublishability.isRemote?'#f0fdf4':'#fff7ed'};border:1px solid ${selectedTaskPublishability.isRemote?'#bbf7d0':'#fed7aa'};font-size:12px;line-height:1.8;color:${selectedTaskPublishability.isRemote?'#166534':'#9a3412'}">${selectedTaskPublishability.isRemote?'✅ 已检测到真实视频地址，点击发布会调用 /api/xhs/publish。':'⚠️ 当前任务更像本地预览/占位视频，若资源不可访问会在发布记录里显示失败原因；建议重新生成并保存真实视频后再发布。'}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-o btn-s" onclick='openVideoPreview(${selectedPreviewTitle},${selectedPreviewInfo},${selectedPreviewSrc})'>▶ 预览视频</button><button class="btn btn-o btn-s" onclick="openTaskHistory()">查看全部历史</button></div>
+      </div>
+    </div>
+    <div class="fb" style="margin-bottom:8px"><div class="ct" style="font-size:13px;margin-bottom:0">👥 选择发布账号</div><div style="display:flex;gap:8px"><button class="btn btn-o btn-s" onclick="selectAllPublishAccounts()">全选</button><button class="btn btn-o btn-s" onclick="clearPublishAccounts()">清空</button></div></div>
+    <div style="font-size:12px;color:#6b7280;margin-bottom:10px">已选 ${selectedAccounts.length} / ${activeAccounts.length} 个账号，也可以直接选择“所有账号”进行批量发布。</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"><div class="sel-card${isAllAccountsSelected?' selected':''}" style="padding:12px 14px;border-radius:10px;cursor:pointer" onclick="toggleAllPublishAccounts()"><div class="fb"><div style="display:flex;gap:10px;align-items:flex-start"><div style="width:18px;height:18px;border-radius:4px;border:1px solid ${isAllAccountsSelected?'var(--pri)':'#d1d5db'};background:${isAllAccountsSelected?'var(--pri)':'#fff'};color:${isAllAccountsSelected?'#fff':'transparent'};display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1">✓</div><div><div style="font-size:13px;font-weight:600;color:#111827">🌐 所有账号</div><div style="font-size:11px;color:#6b7280;margin-top:4px">一键选择当前全部可发布账号，共 ${activeAccounts.length} 个。</div></div></div><span class="bg ${activeAccounts.length?'bg-b':'bg-gr'}">${activeAccounts.length?`共 ${activeAccounts.length} 个`:'暂无账号'}</span></div></div>${activeAccounts.map(acc=>`<div class="sel-card${selectedAccounts.some(item=>item.id===acc.id)?' selected':''}" style="padding:12px 14px;border-radius:10px;cursor:pointer" onclick="togglePublishAccount('${acc.id}')"><div class="fb"><div style="display:flex;gap:10px;align-items:flex-start"><div style="width:18px;height:18px;border-radius:4px;border:1px solid ${selectedAccounts.some(item=>item.id===acc.id)?'var(--pri)':'#d1d5db'};background:${selectedAccounts.some(item=>item.id===acc.id)?'var(--pri)':'#fff'};color:${selectedAccounts.some(item=>item.id===acc.id)?'#fff':'transparent'};display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1">✓</div><div><div style="font-size:13px;font-weight:600;color:#111827">${escapeHTML(acc.avatar)} ${escapeHTML(acc.nickname)}</div><div style="font-size:11px;color:#6b7280;margin-top:4px">${escapeHTML(acc.group)} · 粉丝 ${fmtFans(acc.fans_count)} · 笔记 ${escapeHTML(acc.notes_count)}</div></div></div><span class="bg ${acc.cookie_status==='valid'?'bg-g':'bg-y'}">${acc.cookie_status==='valid'?'状态正常':'即将过期'}</span></div></div>`).join('')}</div>
+    <div class="ct" style="font-size:13px">⚙️ 发布方式</div>
+    <div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn ${S.publishMode==='now'?'btn-p':'btn-o'}" ${publishBusy?'disabled':''} onclick="S.publishMode='now';renderPublish()">立即发布</button><button class="btn ${S.publishMode==='scheduled'?'btn-p':'btn-o'}" ${publishBusy?'disabled':''} onclick="S.publishMode='scheduled';renderPublish()">${scheduledPlan.label} 定时</button></div>
+    <div style="padding:12px 14px;background:#f8fafc;border-radius:10px;border:1px solid #e5e7eb;font-size:12px;color:#6b7280;line-height:1.9;margin-bottom:14px">目标平台：小红书<br>发布账号：${selectedAccountSummary}<br>发布方式：${S.publishMode==='scheduled'?`${scheduledPlan.datetime} 自动投放`:'立即调用真实发布接口'}<br>提示：当前页面会逐个账号调用真实 /api/xhs/publish，只有接口返回成功才会记为“已发布/待定时”；失败原因会直接写入下方发布记录。</div>
+    ${publishBusy?`<div style="margin-bottom:12px;padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:12px;color:#1d4ed8">⏳ ${escapeHTML(publishStatusMessage)}</div>`:''}
+    <div style="display:flex;gap:8px"><button class="btn btn-p" ${publishBusy?'disabled':''} onclick="handlePublishAction('now')">${publishBusy&&S.publishMode==='now'?'⏳ 发布中...':'🚀 立即发布'}</button><button class="btn btn-o" ${publishBusy?'disabled':''} onclick="handlePublishAction('scheduled')">${publishBusy&&S.publishMode==='scheduled'?'⏳ 提交中...':'🕒 加入定时队列'}</button></div>`;
+  }
+  h+=`</div></div></div>`;
+
+  $('pg-publish').innerHTML=h;
+}
+
+// ========== RENDER: 内容生产工作台 ==========
+function renderStudio(){
+  const stepNames=['选择虚拟人','选择模板','编辑脚本文案','配音与设置','生成视频','二次编辑'];
+  let h=`<div class="cd" style="padding:14px 20px"><div class="steps">`;
+  stepNames.forEach((n,i)=>{
+    const cls=i+1<S.studioStep?'done':i+1===S.studioStep?'ac':'';
+    h+=`<div class="si ${cls}" onclick="goStep(${i+1})"><div class="sn">${i+1<S.studioStep?'✓':i+1}</div><span class="slbl">${n}</span></div>`;
+    if(i<5){const lc=i+1<S.studioStep?'done':i+1===S.studioStep?'ac':'';h+=`<div class="sline ${lc}"></div>`}
+  });
+  h+=`</div></div>`;
+  h+=`<div class="cd" style="min-height:340px">`;
+  // Step 1: 选择虚拟人
+  h+=`<div id="ss-1" style="display:${S.studioStep===1?'block':'none'}">
+    <div class="ct">选择虚拟人形象</div>
+    <div class="g3">${D.vps.filter(v=>v.status==='running').map(v=>{
+      const hasP=v.photos&&v.photos.length>0;
+      const avHtml=hasP?`<img src="${v.photos[0]}" style="width:80px;height:80px;border-radius:14px;object-fit:cover;margin:0 auto 10px;display:block">`:`<div style="width:80px;height:80px;border-radius:14px;background:linear-gradient(135deg,${v.gradient});margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:36px">${v.emoji}</div>`;
+      return`
+      <div class="cd sel-card${S.selVP===v.id?' selected':''}" style="text-align:center;padding:20px" onclick="S.selVP='${v.id}';renderStudio()">
+        ${avHtml}
+        <div style="font-weight:600;margin-bottom:4px">${v.name}</div>
+        <span class="bg bg-b">${v.cat}</span>
+        <div style="font-size:11px;color:#6b7280;margin-top:6px">粉丝 ${fmtFans(v.stats.fans)}</div>
+      </div>`}).join('')}
+    </div>
+    <div style="text-align:right;margin-top:14px"><button class="btn btn-p" onclick="if(!S.selVP){toast('w','请先选择虚拟人');return}goStep(2)">下一步 →</button></div>
+  </div>`;
+  // Step 2: 选择模板
+  h+=`<div id="ss-2" style="display:${S.studioStep===2?'block':'none'}">
+    <div class="ct">选择内容模板</div>
+    <div class="g3">${D.templates.map(t=>`
+      <div class="cd sel-card${S.selTpl===t.id?' selected':''}" style="padding:18px;cursor:pointer" onclick="S.selTpl='${t.id}';renderStudio()">
+        <div style="font-size:32px;margin-bottom:8px">${t.icon}</div>
+        <div style="font-weight:600;margin-bottom:4px">${t.name}</div>
+        <div style="display:flex;gap:4px;margin-bottom:6px"><span class="bg bg-b">${t.dur}</span><span class="bg bg-gr">${t.scene}</span></div>
+        <div style="font-size:12px;color:#6b7280">${t.struct}</div>
+      </div>`).join('')}
+    </div>
+    <div class="fb" style="margin-top:14px"><button class="btn btn-o" onclick="goStep(1)">← 上一步</button><button class="btn btn-p" onclick="if(!S.selTpl){toast('w','请选择模板');return}initPrompt();goStep(3)">下一步 →</button></div>
+  </div>`;
+  // Step 3: 编辑脚本文案
+  const tpl=API.tpls.get(S.selTpl);
+  const vp=API.vps.get(S.selVP);
+  const persona=vp?API.personas.get(vp.persona_id):null;
+  // Step 3: 编辑Prompt与参考图
+  h+=`<div id="ss-3" style="display:${S.studioStep===3?'block':'none'}">
+    <div class="ct">📝 编辑 Prompt 与参考图${tpl?' · '+tpl.name:''}${vp?' · '+vp.name:''}</div>
+    <div style="display:flex;gap:16px">
+      <div style="flex:6">
+        <div style="margin-bottom:10px;display:flex;gap:6px;align-items:center">
+          <button class="btn btn-p btn-s" onclick="toast('s','AI已优化Prompt，建议更具体地描述虚拟人的动作、表情和镜头切换')">🤖 AI优化Prompt</button>
+          <button class="btn btn-o btn-s" onclick="const t=API.tpls.get(S.selTpl);if(t){S.promptText=t.defaultPrompt||'';document.getElementById('prompt-area').value=S.promptText;document.getElementById('prompt-count').textContent=S.promptText.length;toast('s','已重置为模板默认Prompt')}">🔄 重置为默认</button>
+          <button class="btn btn-o btn-s" onclick="toast('s','AI已扩写Prompt，补充了更多镜头细节')">📝 AI扩写</button>
+          <span style="flex:1"></span>
+          <span style="font-size:11px;color:#9ca3af" id="prompt-count">${(S.promptText||'').length}</span><span style="font-size:11px;color:#9ca3af"> 字</span>
+        </div>
+        <textarea id="prompt-area" class="inp" style="width:100%;min-height:320px;font-size:13px;line-height:1.8;resize:vertical;font-family:inherit" placeholder="请描述你想生成的视频内容...\\n\\n例如：生成一段30秒的带货短视频，虚拟人穿着红色马甲，面对镜头微笑打招呼..." oninput="S.promptText=this.value;document.getElementById('prompt-count').textContent=this.value.length">${S.promptText||''}</textarea>
+        ${persona?`<div style="margin-top:10px;padding:10px 14px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;display:flex;align-items:center;gap:8px">
+          <span style="font-size:16px">🎭</span>
+          <div><div style="font-size:12px;font-weight:600;color:#0369a1">当前人设：${persona.name}</div><div style="font-size:11px;color:#6b7280">语气：${persona.tone}｜场景：${persona.scene}</div></div>
+          <span style="flex:1"></span>
+          <button class="btn btn-o btn-s" onclick="S.promptText+='\\n\\n[人设要求] '+${JSON.stringify(persona.prompt)};document.getElementById('prompt-area').value=S.promptText;document.getElementById('prompt-count').textContent=S.promptText.length;toast('s','已将人设Prompt追加到末尾')">插入人设</button>
+        </div>`:''}
+      </div>
+      <div style="flex:4">
+        <div class="cd" style="background:#f8fafc;margin-bottom:0">
+          <div class="ct" style="font-size:12px">🖼️ 参考图（将随Prompt一起提交生成）</div>
+          <div style="font-size:11px;color:#6b7280;margin-bottom:10px">虚拟人形象图会自动带入，你也可以添加额外参考图</div>
+          ${vp&&vp.photos&&vp.photos.length>0?`<div style="margin-bottom:12px"><div style="font-size:11px;font-weight:600;color:#374151;margin-bottom:6px">👤 虚拟人参考图（自动带入）</div><div style="display:flex;gap:8px;flex-wrap:wrap">${vp.photos.map((p,i)=>{const labels=['正面','侧面','特写'];return`<div style="position:relative"><img src="${p}" style="width:72px;height:72px;border-radius:8px;object-fit:cover;border:2px solid #16a34a"><div style="position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:#16a34a;color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center">✓</div><div style="font-size:9px;color:#6b7280;text-align:center;margin-top:2px">${labels[i]||''}</div></div>`}).join('')}</div></div>`:'<div style="padding:16px;background:#fef2f2;border-radius:8px;margin-bottom:12px;font-size:12px;color:#dc2626;text-align:center">⚠️ 当前虚拟人未上传形象照片</div>'}
+          ${(tpl&&tpl.needProduct)?`<div style="margin-bottom:12px"><div style="font-size:11px;font-weight:600;color:#374151;margin-bottom:6px">🛍️ 商品参考图</div><div style="display:flex;gap:8px;flex-wrap:wrap"><div style="position:relative"><img src="assets/product-vest.jpg" style="width:72px;height:72px;border-radius:8px;object-fit:cover;border:2px solid var(--pri)"><div style="position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--pri);color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center">✓</div><div style="font-size:9px;color:#6b7280;text-align:center;margin-top:2px">商品图</div></div><div style="width:72px;height:72px;border-radius:8px;border:2px dashed #d1d5db;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9ca3af;cursor:pointer;font-size:9px" onclick="toast('i','上传更多商品图 — 接口预留')">📷<span style="margin-top:2px">添加</span></div></div></div>`:''}
+          <div style="margin-bottom:8px"><div style="font-size:11px;font-weight:600;color:#374151;margin-bottom:6px">📎 额外参考图（可选）</div><div style="display:flex;gap:8px;flex-wrap:wrap">${S.extraRefs.map((r,i)=>`<div style="position:relative"><img src="${r}" style="width:72px;height:72px;border-radius:8px;object-fit:cover;border:2px solid #2563eb"><button style="position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#dc2626;color:#fff;font-size:10px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center" onclick="S.extraRefs.splice(${i},1);renderStudio()">✕</button></div>`).join('')}<div style="width:72px;height:72px;border-radius:8px;border:2px dashed #d1d5db;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9ca3af;cursor:pointer;font-size:9px;transition:all .2s" onmouseover="this.style.borderColor='#2563eb';this.style.color='#2563eb'" onmouseout="this.style.borderColor='#d1d5db';this.style.color='#9ca3af'" onclick="toast('i','上传额外参考图 — 接口预留')">📷<span style="margin-top:2px">上传参考图</span></div></div></div>
+          <div style="margin-top:12px;padding:10px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:11px;color:#92400e;line-height:1.6">
+            💡 <b>提示：</b>参考图 UI 会继续保留，方便人工确认虚拟人和商品形象；当前为了保证上游视频生成稳定性，这些参考图暂不上送第三方。Prompt 尽量详细描述期望的视频内容、虚拟人动作和镜头效果。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fb" style="margin-top:14px"><button class="btn btn-o" onclick="goStep(2)">← 上一步</button><button class="btn btn-p" onclick="if(!S.promptText||S.promptText.trim().length<10){toast('w','请输入至少10字的Prompt描述');return}goStep(4)">下一步 →</button></div>
+  </div>`;
+  // Step 4: 生成参数设置
+  h+=`<div id="ss-4" style="display:${S.studioStep===4?'block':'none'}">
+    <div class="ct">⚙️ 生成参数设置</div>
+    <div class="g2">
+      <div class="cd">
+        <div class="ct" style="font-size:13px">📐 视频参数</div>
+        <div style="margin-bottom:14px">
+          <label style="font-size:12px;font-weight:500;color:#374151;display:block;margin-bottom:6px">视频分辨率</label>
+          <div style="display:flex;gap:8px">
+            ${[{v:'1080x1920',l:'竖屏',r:'9:16',d:'抖音/快手/TikTok',ico:'📱'},{v:'1920x1080',l:'横屏',r:'16:9',d:'B站/YouTube',ico:'🖥️'},{v:'1080x1080',l:'方形',r:'1:1',d:'小红书/Instagram',ico:'⬜'}].map(r=>`
+            <div class="cd sel-card${S.genCfg.resolution===r.v?' selected':''}" style="flex:1;padding:12px;text-align:center;cursor:pointer" onclick="S.genCfg.resolution='${r.v}';renderStudio()">
+              <div style="font-size:20px;margin-bottom:4px">${r.ico}</div>
+              <div style="font-size:13px;font-weight:600">${r.l}</div>
+              <div style="font-size:11px;color:#6b7280">${r.r} · ${r.d}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+        <div style="margin-bottom:14px">
+          <label style="font-size:12px;font-weight:500;color:#374151;display:block;margin-bottom:6px">视频时长 <span style="font-weight:700;color:var(--pri)" id="dur-val">${S.genCfg.duration}s</span></label>
+          <input type="range" min="5" max="300" step="5" value="${S.genCfg.duration}" oninput="S.genCfg.duration=parseInt(this.value);document.getElementById('dur-val').textContent=this.value+'s'" style="width:100%">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:#9ca3af;margin-top:2px"><span>5s</span><span>30s</span><span>60s</span><span>120s</span><span>300s</span></div>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:500;color:#374151;display:block;margin-bottom:6px">生成模式</label>
+          <div style="display:flex;gap:8px">
+            ${[{v:'standard',icon:'⚡',l:'标准模式',d:'生成速度快，约30秒出片'},{v:'hq',icon:'✨',l:'高质量模式',d:'渲染更精细，约2-5分钟'}].map(m=>`
+            <div class="cd sel-card${S.genCfg.mode===m.v?' selected':''}" style="flex:1;padding:12px;cursor:pointer" onclick="S.genCfg.mode='${m.v}';renderStudio()">
+              <div style="font-size:13px;font-weight:600;margin-bottom:2px">${m.icon} ${m.l}</div>
+              <div style="font-size:11px;color:#6b7280;line-height:1.5">${m.d}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="cd">
+        <div class="ct" style="font-size:13px">📋 生成配置总览</div>
+        <div style="background:#f8fafc;border-radius:8px;padding:14px;font-size:13px;line-height:2.2">
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid #f3f4f6;padding-bottom:2px"><span style="color:#6b7280">虚拟人</span><span style="font-weight:600">${vp?vp.name:'未选择'}</span></div>
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid #f3f4f6;padding-bottom:2px"><span style="color:#6b7280">模板</span><span style="font-weight:600">${tpl?tpl.name:'未选择'}</span></div>
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid #f3f4f6;padding-bottom:2px"><span style="color:#6b7280">分辨率</span><span style="font-weight:600">${S.genCfg.resolution}</span></div>
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid #f3f4f6;padding-bottom:2px"><span style="color:#6b7280">时长</span><span style="font-weight:600">${S.genCfg.duration}s</span></div>
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid #f3f4f6;padding-bottom:2px"><span style="color:#6b7280">模式</span><span style="font-weight:600">${S.genCfg.mode==='hq'?'高质量':'标准'}</span></div>
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid #f3f4f6;padding-bottom:2px"><span style="color:#6b7280">参考图</span><span style="font-weight:600">${(vp&&vp.photos?vp.photos.length:0)+(tpl&&tpl.needProduct?1:0)+S.extraRefs.length} 张</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#6b7280">Prompt</span><span style="font-weight:600">${S.promptText?S.promptText.length+'字':'未填写'}</span></div>
+        </div>
+        <div style="margin-top:12px">
+          <label style="font-size:12px;color:#6b7280;display:block;margin-bottom:4px">随机种子（可选，留空则每次随机）</label>
+          <input class="inp" style="width:100%;font-size:12px" placeholder="输入seed值可复现同样的视频结果..." value="${S.genCfg.seed||''}" oninput="S.genCfg.seed=this.value">
+        </div>
+        <div style="margin-top:12px;padding:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:11px;color:#166534;line-height:1.6">
+          ✅ 配置完成，点击下一步开始生成视频。
+        </div>
+      </div>
+    </div>
+    <div class="fb" style="margin-top:14px"><button class="btn btn-o" onclick="goStep(3)">← 上一步</button><button class="btn btn-p" onclick="goStep(5)">开始生成 →</button></div>
+  </div>`;
+  // Step 5: 生成视频
+  const curVideoFile=tpl&&tpl.videoFile?tpl.videoFile:'7a6ce853076cca8c6dc4ebd932b7a14e.mov';
+  const previewVpName=vp?vp.name:'虚拟人';
+  const previewTplName=tpl?tpl.name:'模板';
+  const previewInfo=previewVpName+' · '+previewTplName;
+  const previewTitleJson=JSON.stringify('生成结果预览');
+  const previewInfoJson=JSON.stringify(previewInfo);
+  const previewVideoSrc=S.generatedVideoUrl||curVideoFile;
+  const previewVideoJson=JSON.stringify(previewVideoSrc);
+  h+=`<div id="ss-5" style="display:${S.studioStep===5?'block':'none'}">
+    <div class="ct">🚀 生成视频</div>
+    <div class="cd" style="background:#f8fafc">
+      <div class="ct" style="font-size:13px">📦 API Payload 预览（实际发送字段）</div>
+      <pre id="video-payload-preview" style="background:#1e293b;color:#e2e8f0;padding:14px;border-radius:8px;font-size:11px;line-height:1.6;overflow-x:auto;max-height:200px;margin-bottom:8px">${JSON.stringify(getVideoApiPreviewPayload(),null,2)}</pre>
+      <div style="font-size:11px;color:#64748b;margin-bottom:12px">预览中显示的是提交到后端的归一化请求字段；当前参考图仅保留在界面中辅助确认，不会提交给第三方。第三方只接受公网主图 URL，后端会自动把本地、localhost、私网或 data URL 主图转成临时公网 URL。</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div><label style="font-size:12px;color:#6b7280">执行节点</label><select class="inp" style="width:140px"><option>自动分配</option><option>GPU-Node-01</option><option>GPU-Node-02</option></select></div>
+        <div><label style="font-size:12px;color:#6b7280">优先级</label><select class="inp" style="width:100px"><option>普通</option><option>高</option><option>紧急</option></select></div>
+        <div style="flex:1"></div>
+        <button class="btn btn-p btn-l" id="gen-btn" onclick="simGen()">🚀 开始生成视频</button>
+      </div>
+    </div>
+    <div class="cd" id="gen-progress" style="display:none">
+      <div class="ct">⏳ 生成进度</div>
+      <div id="gen-steps"></div>
+      <div style="margin-top:10px;font-size:12px;color:#6b7280" id="gen-info">准备中...</div>
+    </div>
+    <div class="fb" style="margin-top:14px"><button class="btn btn-o" onclick="goStep(4)">← 上一步</button><button class="btn btn-ok" onclick="goStep(6)">查看结果 / 调整 →</button></div>
+  </div>`;
+  // Step 6: 调整与重新生成
+  h+=`<div id="ss-6" style="display:${S.studioStep===6?'block':'none'}">
+    <div class="ct">🔄 调整与重新生成</div>
+    <div style="display:flex;gap:16px">
+      <div style="flex:4">
+        <div style="background:#111827;border-radius:12px;aspect-ratio:9/16;max-width:260px;overflow:hidden;margin:0 auto;position:relative;cursor:pointer" onclick='openVideoPreview(${previewTitleJson},${previewInfoJson},${previewVideoJson})'>
+          <video style="width:100%;height:100%;object-fit:cover" muted loop autoplay playsinline src="${previewVideoSrc}"></video>
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.7))"><div style="color:#fff;font-size:12px;font-weight:500">▶ 点击全屏预览</div><div style="color:#9ca3af;font-size:10px">${vp?vp.name:''} · ${S.genCfg.duration}s · ${S.genCfg.resolution}${S.lastTaskId?' · task:'+S.lastTaskId.slice(0,8):''}</div></div>
+        </div>
+        <div style="text-align:center;margin-top:10px">
+          <button class="btn btn-o btn-s" onclick='openVideoPreview(${previewTitleJson},${previewInfoJson},${previewVideoJson})'>▶ 全屏播放</button>
+          <button class="btn btn-o btn-s" onclick='openVideoExternal(${previewVideoJson})'>⬇️ 下载</button>
+        </div>
+      </div>
+      <div style="flex:6">
+        <div class="cd" style="margin-bottom:12px">
+          <div class="ct" style="font-size:13px">📝 修改 Prompt（调整后可重新生成）</div>
+          <textarea id="edit-prompt-area" class="inp" style="width:100%;min-height:200px;font-size:13px;line-height:1.8;resize:vertical" oninput="S.promptText=this.value">${S.promptText||''}</textarea>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <button class="btn btn-p" onclick="toast('s','已重新提交生成，请返回Step5查看进度');goStep(5);setTimeout(simGen,500)">🔄 修改后重新生成</button>
+            <button class="btn btn-o btn-s" onclick="toast('s','AI已优化Prompt')">🤖 AI优化</button>
+          </div>
+        </div>
+        <div class="cd">
+          <div class="ct" style="font-size:13px">📊 生成信息</div>
+          <div style="font-size:12px;color:#6b7280;line-height:2">
+            <div>虚拟人：<span style="font-weight:600;color:#374151">${vp?vp.name:'-'}</span></div>
+            <div>模板：<span style="font-weight:600;color:#374151">${tpl?tpl.name:'-'}</span></div>
+            <div>参考图：<span style="font-weight:600;color:#374151">${(vp&&vp.photos?vp.photos.length:0)+(tpl&&tpl.needProduct?1:0)+S.extraRefs.length} 张</span></div>
+            <div>分辨率：<span style="font-weight:600;color:#374151">${S.genCfg.resolution}</span> · 时长：<span style="font-weight:600;color:#374151">${S.genCfg.duration}s</span></div>
+            <div>模式：<span style="font-weight:600;color:#374151">${S.genCfg.mode==='hq'?'高质量':'标准'}</span></div>
+            ${S.lastTaskId?`<div>Task ID：<span style="font-weight:600;color:#2563eb;font-family:monospace;font-size:11px">${S.lastTaskId}</span></div>`:''}
+            ${S.generatedVideoUrl&&S.generatedVideoUrl.startsWith('http')?`<div>视频URL：<a href="${S.generatedVideoUrl}" target="_blank" style="color:#2563eb;font-size:11px;word-break:break-all">${S.generatedVideoUrl.length>60?S.generatedVideoUrl.slice(0,60)+'...':S.generatedVideoUrl}</a></div>`:''}
+            ${S.lastGenElapsed?`<div>生成耗时：<span style="font-weight:600;color:#16a34a">${S.lastGenElapsed}s</span></div>`:''}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fb" style="margin-top:14px"><button class="btn btn-o" onclick="goStep(5)">← 返回生成</button><button class="btn btn-ok" onclick="saveCurrentVideoTask()">✅ 保存到任务列表</button></div>
+  </div>`;
+  h+=`</div>`;
+  // 任务列表
+  h+=renderTaskList();
+  $('pg-studio').innerHTML=h;
+  if(S.studioStep===5){setTimeout(()=>prepareVideoPayloadPreview(),0)}
+}
+function initPrompt(){const tpl=API.tpls.get(S.selTpl);if(tpl){S.promptText=tpl.defaultPrompt||'';S.genCfg.duration=tpl.durSec||30;S.extraRefs=[];S.lastSubmittedVideoPayload=null;S.preparingVideoPayload=false}}
+function goStep(n){S.studioStep=n;renderStudio()}
+function getVideoFile(){const tpl=API.tpls.get(S.selTpl);return tpl&&tpl.videoFile?tpl.videoFile:'7a6ce853076cca8c6dc4ebd932b7a14e.mov'}
+// ========== 视频生成 API 对接 ==========
+const VIDEO_API_BASE='http://localhost:3001';
+let _videoPollTimer=null;
+
+function normalizeVideoDuration(seconds,hasRefs){
+  if(hasRefs)return 8;
+  if(seconds<=5)return 4;
+  if(seconds<=7)return 6;
+  return 8;
+}
+function blobToDataURL(blob){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onloadend=()=>resolve(reader.result);
+    reader.onerror=reject;
+    reader.readAsDataURL(blob);
+  });
+}
+async function toApiImageSource(src){
+  if(!src)return '';
+  if(/^data:/.test(src)||/^https?:\/\//.test(src))return src;
+  return new URL(src,window.location.href).href;
+}
+function getVideoApiRequestDraft(){
+  const vp=API.vps.get(S.selVP);
+  const tpl=API.tpls.get(S.selTpl);
+  const rawRefImages=(vp&&vp.photos?[...vp.photos]:[]).concat(tpl&&tpl.needProduct?['assets/product-vest.jpg']:[]).concat(S.extraRefs);
+  const primaryImage=rawRefImages[0]||'';
+  const effectiveDuration=normalizeVideoDuration(parseInt(S.genCfg.duration)||8,false);
+  const effectiveResolution=S.genCfg.mode==='hq'?'1080p':'720p';
+  const aspectRatio=S.genCfg.resolution==='1080x1920'?'9:16':S.genCfg.resolution==='1920x1080'?'16:9':'1:1';
+  return {vp,tpl,rawRefImages,primaryImage,effectiveDuration,effectiveResolution,aspectRatio};
+}
+function toPreviewApiImageSource(src){
+  if(!src)return '';
+  if(/^https?:\/\//.test(src))return src;
+  if(/^data:/.test(src))return 'https://temp-public-url.generated/from-uploaded-image';
+  return new URL(src,window.location.href).href;
+}
+function getVideoApiPreviewPayload(){
+  if(S.lastSubmittedVideoPayload)return S.lastSubmittedVideoPayload;
+  const cfg=getVideoApiRequestDraft();
+  return {
+    prompt:S.promptText||'',
+    image:toPreviewApiImageSource(cfg.primaryImage),
+    aspect_ratio:cfg.aspectRatio,
+    duration_seconds:cfg.effectiveDuration,
+    generate_audio:true,
+    resolution:cfg.effectiveResolution,
+    person_generation:'allow_adult',
+    sample_count:1,
+    seed:S.genCfg.seed?parseInt(S.genCfg.seed):0,
+    _note:'参考图 UI 仍保留用于人工确认，但当前不会提交到上游视频服务；点击开始生成后，这里会切换成后端归一化后的真实请求字段'
+  };
+}
+async function buildVideoApiPayload(){
+  const cfg=getVideoApiRequestDraft();
+  const normalizedImage=await toApiImageSource(cfg.primaryImage);
+  return {
+    prompt:S.promptText||'',
+    image:normalizedImage||'',
+    aspect_ratio:cfg.aspectRatio,
+    duration_seconds:cfg.effectiveDuration,
+    generate_audio:true,
+    resolution:cfg.effectiveResolution,
+    person_generation:'allow_adult',
+    sample_count:1,
+    seed:S.genCfg.seed?parseInt(S.genCfg.seed):0
+  };
+}
+function humanizeVideoTaskReason(reason){
+  const msg=(reason||'').trim();
+  const lower=msg.toLowerCase();
+  if(!msg)return '未知原因';
+  if(lower.includes('failed to exec task'))return '上游视频服务执行失败（failed to exec task）。前端提交已成功，但渲染阶段在供应商侧失败，请稍后重试。';
+  return msg;
+}
+async function prepareVideoPayloadPreview(force){
+  if(S.preparingVideoPayload && !force)return S.lastSubmittedVideoPayload;
+  const payloadPreviewEl=$('video-payload-preview');
+  if(!payloadPreviewEl)return null;
+  S.preparingVideoPayload=true;
+  const previousPayload=S.lastSubmittedVideoPayload;
+  S.lastSubmittedVideoPayload=null;
+  payloadPreviewEl.textContent=JSON.stringify({...getVideoApiPreviewPayload(),_note:'正在把参考图上传到图床，完成后会替换为真实公网链接'},null,2);
+  try{
+    const draftPayload=await buildVideoApiPayload();
+    const resp=await fetch(VIDEO_API_BASE+'/api/ai/prepare-video-payload',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(draftPayload)
+    });
+    const data=await resp.json();
+    if(data.success&&data.normalized_payload){
+      S.lastSubmittedVideoPayload=data.normalized_payload;
+      payloadPreviewEl.textContent=JSON.stringify(getVideoApiPreviewPayload(),null,2);
+      return data.normalized_payload;
+    }
+    S.lastSubmittedVideoPayload=previousPayload;
+    payloadPreviewEl.textContent=JSON.stringify(getVideoApiPreviewPayload(),null,2);
+    if(data.error)toast('w','图床预处理失败，将在提交时由后端继续兜底');
+  }catch(err){
+    S.lastSubmittedVideoPayload=previousPayload;
+    payloadPreviewEl.textContent=JSON.stringify(getVideoApiPreviewPayload(),null,2);
+    console.warn('预处理视频 payload 失败:',err);
+  }finally{
+    S.preparingVideoPayload=false;
+  }
+  return null;
+}
+
+async function simGen(){
+  const {vp,tpl,effectiveDuration}=getVideoApiRequestDraft();
+  const fallbackVideo=getVideoFile();
+
+  if(effectiveDuration!==(parseInt(S.genCfg.duration)||8)){
+    toast('i','当前视频接口仅支持 4/6/8 秒，已自动调整为 '+effectiveDuration+'s');
+  }
+
+  // 初始化进度 UI
+  setNodeStyle('gen-progress','display','block');
+  setNodeDisabled('gen-btn',true);
+  setNodeStyle('gen-btn','opacity','.5');
+  setNodeHTML('gen-steps',`
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px" id="gs-submit"><span style="font-size:16px" id="gs-submit-ico">⏳</span><span style="flex:1;font-size:13px">提交视频生成任务</span><div class="pb" style="width:120px"><span id="gs-submit-bar" style="width:30%;background:var(--pri)"></span></div><span style="font-size:12px;color:#6b7280" id="gs-submit-pct">...</span></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px" id="gs-poll"><span style="font-size:16px" id="gs-poll-ico">⏸</span><span style="flex:1;font-size:13px">视频渲染中</span><div class="pb" style="width:120px"><span id="gs-poll-bar" style="width:0%;background:var(--pri)"></span></div><span style="font-size:12px;color:#6b7280" id="gs-poll-pct">0%</span></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px" id="gs-done"><span style="font-size:16px" id="gs-done-ico">⏸</span><span style="flex:1;font-size:13px">获取视频结果</span><div class="pb" style="width:120px"><span id="gs-done-bar" style="width:0%;background:var(--pri)"></span></div><span style="font-size:12px;color:#6b7280" id="gs-done-pct">-</span></div>`);
+  setNodeText('gen-info','正在整理素材并提交生成任务到后端...');
+
+  try{
+    const payloadPreviewEl=$('video-payload-preview');
+    let apiPayload=S.lastSubmittedVideoPayload;
+    if(!apiPayload){
+      apiPayload=await prepareVideoPayloadPreview(true);
+    }
+    if(!apiPayload){
+      apiPayload=await buildVideoApiPayload();
+    }
+
+    console.log('🚀 [龙虾AI] 调用后端 POST /api/ai/generate-video');
+    console.log('📦 Payload:',JSON.stringify(apiPayload,null,2));
+
+    // Step 1: 调用 POST /api/ai/generate-video
+    const submitResp=await fetch(VIDEO_API_BASE+'/api/ai/generate-video',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(apiPayload)
+    });
+    const data=await submitResp.json();
+    if(!data.success){
+      genFail('任务提交失败: '+(data.error||'未知错误'));
+      return;
+    }
+
+    if(data.normalized_payload){
+      S.lastSubmittedVideoPayload=data.normalized_payload;
+      if(payloadPreviewEl)payloadPreviewEl.textContent=JSON.stringify(getVideoApiPreviewPayload(),null,2);
+    }
+    const taskId=data.task_id;
+    S.lastTaskId=taskId;
+    console.log('✅ [龙虾AI] 任务已提交, task_id='+taskId);
+    setNodeText('gs-submit-ico','✅');
+    setNodeStyle('gs-submit-bar','width','100%');
+    setNodeText('gs-submit-pct','task_id: '+taskId.slice(0,12)+'...');
+    setNodeText('gs-poll-ico','⏳');
+    setNodeText('gen-info','任务已提交，开始轮询渲染进度... (每5秒)');
+    toast('s','视频生成任务已提交！task_id: '+taskId.slice(0,12));
+
+    let pollCount=0;
+    const startTime=Date.now();
+    if(_videoPollTimer)clearInterval(_videoPollTimer);
+    _videoPollTimer=setInterval(()=>{
+      pollCount++;
+      fetch(VIDEO_API_BASE+'/api/ai/video-task/'+taskId)
+      .then(r=>r.json())
+      .then(task=>{
+        console.log(`🔄 [龙虾AI] 轮询 #${pollCount}:`,JSON.stringify(task));
+        if(!task.success){
+          setNodeText('gen-info',`轮询 #${pollCount} — 等待中: ${task.reason||''}`);
+          return;
+        }
+        const pct=task.progress_percent||0;
+        const eta=task.eta||0;
+        setNodeStyle('gs-poll-bar','width',Math.min(pct,99)+'%');
+        setNodeText('gs-poll-pct',pct+'%');
+        const elapsed=Math.round((Date.now()-startTime)/1000);
+        setNodeText('gen-info',`渲染进度: ${pct}% · 已耗时 ${elapsed}s${eta>0?' · 预计剩余 '+eta+'s':''} · 轮询 #${pollCount}`);
+
+        const st=(task.status||'').toLowerCase();
+        if(st==='task_status_succeed'||st==='completed'||st==='succeed'||pct>=100){
+          clearInterval(_videoPollTimer);_videoPollTimer=null;
+          setNodeText('gs-poll-ico','✅');
+          setNodeStyle('gs-poll-bar','width','100%');
+          setNodeText('gs-poll-pct','100%');
+          setNodeText('gs-done-ico','✅');
+          setNodeStyle('gs-done-bar','width','100%');
+
+          let videoUrl='';
+          if(task.videos&&task.videos.length>0){
+            videoUrl=task.videos[0].video_url||'';
+            const ttl=task.videos[0].video_url_ttl||'';
+            setNodeText('gs-done-pct','已获取 ('+task.videos[0].video_type+')');
+            console.log('🎬 [龙虾AI] 视频URL:',videoUrl,' TTL:',ttl);
+          }else{
+            setNodeText('gs-done-pct','已完成');
+          }
+
+          const previewVpName=vp?vp.name:'虚拟人';
+          const previewTplName=tpl?tpl.name:'模板';
+          const previewSrc=videoUrl||fallbackVideo;
+          S.generatedVideoUrl=previewSrc;
+          S.lastGenElapsed=elapsed;
+          setNodeDisabled('gen-btn',false);
+          setNodeStyle('gen-btn','opacity','1');
+          S.studioStep=6;
+          renderStudio();
+          toast('s','视频生成完成！用时 '+elapsed+'s');
+          setTimeout(()=>{openVideoPreview('生成视频预览',previewVpName+' · '+previewTplName,previewSrc)},300);
+          return;
+        }
+
+        if(st==='task_status_failed'||st==='failed'){
+          clearInterval(_videoPollTimer);_videoPollTimer=null;
+          genFail('视频渲染失败: '+humanizeVideoTaskReason(task.reason));
+        }
+      })
+      .catch(err=>{
+        console.error('轮询异常:',err);
+        setNodeText('gen-info',`轮询 #${pollCount} 网络异常，将继续重试...`);
+      });
+
+      if(pollCount>=120){
+        clearInterval(_videoPollTimer);_videoPollTimer=null;
+        genFail('轮询超时（10分钟），请手动刷新查看任务状态');
+      }
+    },5000);
+  }catch(err){
+    console.error('提交失败:',err);
+    genFail(err&&err.message?err.message:'无法连接后端 (localhost:3001)，请确认后端已启动');
+  }
+}
+
+function genFail(msg){
+  console.error('❌ [龙虾AI]',msg);
+  toast('e',msg);
+  setNodeText('gs-submit-ico','❌');
+  setNodeHTML('gen-info','❌ '+msg+' <button class="btn btn-p btn-s" style="margin-left:8px" onclick="simGen()">🔄 重试</button>');
+  setNodeDisabled('gen-btn',false);
+  setNodeStyle('gen-btn','opacity','1');
+  if(_videoPollTimer){clearInterval(_videoPollTimer);_videoPollTimer=null;}
+}
+function renderTaskList(){
+  const ts=API.tasks.list();
+  const statusMap={done:{bg:'bg-g',txt:'已完成'},generating:{bg:'bg-b',txt:'生成中'},queued:{bg:'bg-y',txt:'排队中'},failed:{bg:'bg-r',txt:'失败'}};
+  let h=`<div class="cd"><div class="fb" style="margin-bottom:12px"><div><div class="ct" style="margin-bottom:4px">🗂️ 历史生成任务</div><div style="font-size:12px;color:#6b7280">当前浏览器已自动保存 ${ts.length} 条历史任务，最新生成会立即出现在列表顶部。</div></div><div style="display:flex;gap:8px"><button class="btn btn-o btn-s" onclick="openTaskHistory()">查看全部历史</button></div></div>`;
+  if(!ts.length){
+    h+=`<div style="padding:36px 0;text-align:center;color:#9ca3af">暂无历史任务，保存一次生成结果后会自动出现在这里。</div></div>`;
+    return h;
+  }
+  h+=`<table><thead><tr><th style="width:50px">缩略图</th><th>标题</th><th>虚拟人</th><th>模板</th><th>时长</th><th>状态</th><th>创建时间</th><th>操作</th></tr></thead><tbody>`;
+  ts.slice(0,8).forEach(t=>{
+    const s=statusMap[t.status]||{bg:'bg-gr',txt:t.status};
+    const previewTitle=JSON.stringify(t.title||'视频预览');
+    const previewInfo=JSON.stringify((t.vp||'虚拟人')+' · '+(t.tpl||'模板'));
+    const previewSrc=JSON.stringify(t.videoFile||'');
+    h+=`<tr><td><div style="width:40px;height:40px;border-radius:6px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:18px">${escapeHTML(t.emoji)}</div></td><td><div style="font-weight:500;color:#111827">${escapeHTML(t.title)}</div>${t.taskId?`<div style="font-size:11px;color:#9ca3af;margin-top:2px">${escapeHTML('Task ID: '+t.taskId)}</div>`:''}</td><td>${escapeHTML(t.vp)}</td><td>${escapeHTML(t.tpl)}</td><td>${escapeHTML(t.dur)}</td><td><span class="bg ${s.bg}">${s.txt}</span></td><td style="font-size:12px;color:#6b7280">${escapeHTML(t.created)}</td><td><div style="display:flex;gap:4px;flex-wrap:wrap">${t.status==='done'?`<button class="btn btn-o btn-s" onclick='openVideoPreview(${previewTitle},${previewInfo},${previewSrc})'>▶ 预览</button><button class="btn btn-p btn-s" onclick="navigateToPublish('${t.id}')">发布</button>`:t.status==='failed'?`<button class="btn btn-o btn-s" onclick="toast('i','重新生成...')">重试</button>`:t.status==='queued'?`<button class="btn btn-er btn-s" onclick="toast('w','已取消')">取消</button>`:`<button class="btn btn-o btn-s" onclick="toast('i','查看进度')">进度</button>`}</div></td></tr>`;
+  });
+  h+=`</tbody></table>`;
+  if(ts.length>8){
+    h+=`<div style="margin-top:10px;font-size:12px;color:#6b7280;text-align:right">还有 ${ts.length-8} 条历史任务，点击“查看全部历史”查看完整列表。</div>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+
+// ========== INIT ==========
+function init(){
+  if (window.self !== window.top) {
+    // iframe 模式：默认进内容生产工作台
+    go('studio');
+  } else {
+    renderIP();
+  }
+}
+init();
+</script>
+</body>
+</html>
+

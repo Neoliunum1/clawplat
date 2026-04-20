@@ -1,0 +1,168 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - heading "🦞 龙虾AI" [level=1] [ref=e5]
+        - paragraph [ref=e6]: AIGC 营销系统 v2.0
+      - navigation [ref=e7]:
+        - generic [ref=e8]: 📂 资源库
+        - generic [ref=e9] [cursor=pointer]:
+          - generic [ref=e10]: 🎭
+          - text: 虚拟人IP管理
+        - generic [ref=e11] [cursor=pointer]:
+          - generic [ref=e12]: 📝
+          - text: 人设库
+        - generic [ref=e13] [cursor=pointer]:
+          - generic [ref=e14]: 💬
+          - text: 话术库
+        - generic [ref=e15] [cursor=pointer]:
+          - generic [ref=e16]: 🎨
+          - text: 风格库
+        - generic [ref=e17]: 🎬 AI GC 生产工坊
+        - generic [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]: 🎬
+          - text: 内容生产工作台
+        - generic [ref=e20]: 📡 账号运营中心
+        - generic [ref=e21] [cursor=pointer]:
+          - generic [ref=e22]: 📤
+          - text: 多平台发布中心
+        - generic [ref=e23] [cursor=pointer]:
+          - generic [ref=e24]: 👥
+          - text: 账号矩阵管理
+        - generic [ref=e25] [cursor=pointer]:
+          - generic [ref=e26]: 🛡️
+          - text: 防封号/自动分发
+        - generic [ref=e27]: 📊 运营
+        - generic [ref=e28] [cursor=pointer]:
+          - generic [ref=e29]: 💬
+          - text: 评论互动管理
+        - generic [ref=e30] [cursor=pointer]:
+          - generic [ref=e31]: 📊
+          - text: 数据看板
+        - generic [ref=e32] [cursor=pointer]:
+          - generic [ref=e33]: 🖥️
+          - text: AI节点集群管理
+      - generic [ref=e34]:
+        - generic [ref=e35]: L
+        - generic [ref=e36]:
+          - generic [ref=e37]: Leo 管理员
+          - generic [ref=e38]: 超级管理员
+    - generic [ref=e39]:
+      - banner [ref=e40]:
+        - generic [ref=e41]:
+          - generic [ref=e42]: 首页 / 内容生产工作台
+          - generic [ref=e43]: 内容生产工作台
+        - generic [ref=e44]:
+          - button "🔔 通知" [ref=e45] [cursor=pointer]
+          - button "⚙️" [ref=e46] [cursor=pointer]
+      - generic [ref=e120]:
+        - generic [ref=e122]:
+          - generic [ref=e123] [cursor=pointer]:
+            - generic [ref=e124]: "1"
+            - generic [ref=e125]: 选择虚拟人
+          - generic [ref=e127] [cursor=pointer]:
+            - generic [ref=e128]: "2"
+            - generic [ref=e129]: 选择模板
+          - generic [ref=e131] [cursor=pointer]:
+            - generic [ref=e132]: "3"
+            - generic [ref=e133]: 编辑脚本文案
+          - generic [ref=e135] [cursor=pointer]:
+            - generic [ref=e136]: "4"
+            - generic [ref=e137]: 配音与设置
+          - generic [ref=e139] [cursor=pointer]:
+            - generic [ref=e140]: "5"
+            - generic [ref=e141]: 生成视频
+          - generic [ref=e143] [cursor=pointer]:
+            - generic [ref=e144]: "6"
+            - generic [ref=e145]: 二次编辑
+        - generic [ref=e147]:
+          - generic [ref=e148]: 选择虚拟人形象
+          - generic [ref=e149]:
+            - generic [ref=e150] [cursor=pointer]:
+              - img [ref=e151]
+              - generic [ref=e152]: 小雅
+              - generic [ref=e153]: 美妆博主
+              - generic [ref=e154]: 粉丝 12.5万
+            - generic [ref=e155] [cursor=pointer]:
+              - generic [ref=e156]: 👨‍💻
+              - generic [ref=e157]: 老王说科技
+              - generic [ref=e158]: 数码测评
+              - generic [ref=e159]: 粉丝 8.3万
+            - generic [ref=e160] [cursor=pointer]:
+              - generic [ref=e161]: 👧
+              - generic [ref=e162]: 元气少女Mia
+              - generic [ref=e163]: 生活好物
+              - generic [ref=e164]: 粉丝 25.1万
+            - generic [ref=e165] [cursor=pointer]:
+              - generic [ref=e166]: 🧑‍🎤
+              - generic [ref=e167]: 潮玩小Z
+              - generic [ref=e168]: 潮流穿搭
+              - generic [ref=e169]: 粉丝 18.7万
+          - button "下一步 →" [ref=e171] [cursor=pointer]
+        - generic [ref=e172]:
+          - generic [ref=e173]: 📋 生产任务列表
+          - table [ref=e174]:
+            - rowgroup [ref=e175]:
+              - row "缩略图 标题 虚拟人 模板 时长 状态 创建时间 操作" [ref=e176]:
+                - columnheader "缩略图" [ref=e177]
+                - columnheader "标题" [ref=e178]
+                - columnheader "虚拟人" [ref=e179]
+                - columnheader "模板" [ref=e180]
+                - columnheader "时长" [ref=e181]
+                - columnheader "状态" [ref=e182]
+                - columnheader "创建时间" [ref=e183]
+                - columnheader "操作" [ref=e184]
+            - rowgroup [ref=e185]:
+              - row "👩‍🦰 种草带货-棕色马甲展示 小雅 30秒快速种草带货 30s 已完成 2026-04-18 14:30 ▶ 预览 发布" [ref=e186]:
+                - cell "👩‍🦰" [ref=e187]:
+                  - generic [ref=e188]: 👩‍🦰
+                - cell "种草带货-棕色马甲展示" [ref=e189]
+                - cell "小雅" [ref=e190]
+                - cell "30秒快速种草带货" [ref=e191]
+                - cell "30s" [ref=e192]
+                - cell "已完成" [ref=e193]:
+                  - generic [ref=e194]: 已完成
+                - cell "2026-04-18 14:30" [ref=e195]
+                - cell "▶ 预览 发布" [ref=e196]:
+                  - generic [ref=e197]:
+                    - button "▶ 预览" [ref=e198] [cursor=pointer]
+                    - button "发布" [ref=e199] [cursor=pointer]
+              - row "👩‍🦰 种草带货-白色衣服展示 小雅 30秒快速种草带货 30s 已完成 2026-04-18 15:10 ▶ 预览 发布" [ref=e200]:
+                - cell "👩‍🦰" [ref=e201]:
+                  - generic [ref=e202]: 👩‍🦰
+                - cell "种草带货-白色衣服展示" [ref=e203]
+                - cell "小雅" [ref=e204]
+                - cell "30秒快速种草带货" [ref=e205]
+                - cell "30s" [ref=e206]
+                - cell "已完成" [ref=e207]:
+                  - generic [ref=e208]: 已完成
+                - cell "2026-04-18 15:10" [ref=e209]
+                - cell "▶ 预览 发布" [ref=e210]:
+                  - generic [ref=e211]:
+                    - button "▶ 预览" [ref=e212] [cursor=pointer]
+                    - button "发布" [ref=e213] [cursor=pointer]
+              - row "👩‍🦰 香港西餐厅探店口播 小雅 探店博主视频 30s 已完成 2026-04-18 16:00 ▶ 预览 发布" [ref=e214]:
+                - cell "👩‍🦰" [ref=e215]:
+                  - generic [ref=e216]: 👩‍🦰
+                - cell "香港西餐厅探店口播" [ref=e217]
+                - cell "小雅" [ref=e218]
+                - cell "探店博主视频" [ref=e219]
+                - cell "30s" [ref=e220]
+                - cell "已完成" [ref=e221]:
+                  - generic [ref=e222]: 已完成
+                - cell "2026-04-18 16:00" [ref=e223]
+                - cell "▶ 预览 发布" [ref=e224]:
+                  - generic [ref=e225]:
+                    - button "▶ 预览" [ref=e226] [cursor=pointer]
+                    - button "发布" [ref=e227] [cursor=pointer]
+  - generic:
+    - generic:
+      - generic:
+        - heading "详情" [level=3]
+        - button "✕"
+  - generic:
+    - generic:
+      - button "✕"
+      - generic: 您的浏览器不支持视频播放
+      - generic: 视频预览
+      - generic: 小雅 · 30秒快速种草带货

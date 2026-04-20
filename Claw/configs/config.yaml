@@ -1,0 +1,27 @@
+server:
+  port: 3001
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://localhost:5174"
+    - "http://localhost:5175"
+
+jiekou_ai:
+  api_key: "sk_nIQw0S4iqXeFPe2-hn_QHBPgH0ZoNBoZawfxChcgUBI"
+  base_url: "https://api.jiekou.ai"
+  video_endpoint: "/v3/async/veo-3.1-generate-img2video"
+  task_result_endpoint: "/v3/async/task-result"
+
+llm:
+  provider: "deepseek"
+  api_key: "sk-d3aebe48f1c64ef0b14630033e4b2552"
+  model: "deepseek-chat"
+  base_url: "https://api.deepseek.com/v1"
+
+browser:
+  headless: true
+  chrome_path: ""
+  stealth_js: "./utils/stealth.min.js"
+  login_session_timeout: 300
+
+storage:
+  cookie_dir: "./data/cookies"

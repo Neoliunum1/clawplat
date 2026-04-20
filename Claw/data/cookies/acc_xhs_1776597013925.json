@@ -1,0 +1,25 @@
+{
+  "cookies": [
+    {
+      "domain": ".xiaohongshu.com",
+      "expires": 1779189013,
+      "httpOnly": true,
+      "name": "web_session",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "mock_session_value_acc_xhs_1776597013925"
+    }
+  ],
+  "origins": [
+    {
+      "localStorage": [
+        {
+          "name": "USER_INFO_FOR_BIZ",
+          "value": "{\"id\":\"mock123\",\"nickname\":\"Mock用户\",\"avatar\":\"https://api.dicebear.com/7.x/avataaars/svg?seed=mock\"}"
+        }
+      ],
+      "origin": "https://creator.xiaohongshu.com"
+    }
+  ]
+}

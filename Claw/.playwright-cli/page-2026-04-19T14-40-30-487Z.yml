@@ -1,0 +1,133 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - heading "🦞 龙虾AI" [level=1] [ref=e5]
+        - paragraph [ref=e6]: AIGC 营销系统 v2.0
+      - navigation [ref=e7]:
+        - generic [ref=e8]: 📂 资源库
+        - generic [ref=e9] [cursor=pointer]:
+          - generic [ref=e10]: 🎭
+          - text: 虚拟人IP管理
+        - generic [ref=e11] [cursor=pointer]:
+          - generic [ref=e12]: 📝
+          - text: 人设库
+        - generic [ref=e13] [cursor=pointer]:
+          - generic [ref=e14]: 💬
+          - text: 话术库
+        - generic [ref=e15] [cursor=pointer]:
+          - generic [ref=e16]: 🎨
+          - text: 风格库
+        - generic [ref=e17]: 🎬 AI GC 生产工坊
+        - generic [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]: 🎬
+          - text: 内容生产工作台
+        - generic [ref=e20]: 📡 账号运营中心
+        - generic [ref=e21] [cursor=pointer]:
+          - generic [ref=e22]: 📤
+          - text: 多平台发布中心
+        - generic [ref=e23] [cursor=pointer]:
+          - generic [ref=e24]: 👥
+          - text: 账号矩阵管理
+        - generic [ref=e25] [cursor=pointer]:
+          - generic [ref=e26]: 🛡️
+          - text: 防封号/自动分发
+        - generic [ref=e27]: 📊 运营
+        - generic [ref=e28] [cursor=pointer]:
+          - generic [ref=e29]: 💬
+          - text: 评论互动管理
+        - generic [ref=e30] [cursor=pointer]:
+          - generic [ref=e31]: 📊
+          - text: 数据看板
+        - generic [ref=e32] [cursor=pointer]:
+          - generic [ref=e33]: 🖥️
+          - text: AI节点集群管理
+      - generic [ref=e34]:
+        - generic [ref=e35]: L
+        - generic [ref=e36]:
+          - generic [ref=e37]: Leo 管理员
+          - generic [ref=e38]: 超级管理员
+    - generic [ref=e39]:
+      - banner [ref=e40]:
+        - generic [ref=e41]:
+          - generic [ref=e42]: 首页 / 虚拟人IP管理
+          - generic [ref=e43]: 虚拟人IP管理
+        - generic [ref=e44]:
+          - button "🔔 通知" [ref=e45] [cursor=pointer]
+          - button "⚙️" [ref=e46] [cursor=pointer]
+      - generic [ref=e48]:
+        - generic [ref=e50]:
+          - textbox "搜索虚拟人..." [ref=e51]
+          - button "＋ 新建虚拟人" [ref=e52] [cursor=pointer]
+        - generic [ref=e53]:
+          - generic [ref=e54]:
+            - img [ref=e55]
+            - heading "小雅" [level=3] [ref=e56]
+            - generic [ref=e57]: 美妆博主
+            - generic [ref=e58]: 运营中
+            - generic [ref=e60]: 粉丝 12.5万 · 视频 86
+            - generic [ref=e61]:
+              - button "编辑" [ref=e62] [cursor=pointer]
+              - button "详情" [ref=e63] [cursor=pointer]
+              - button "删除" [ref=e64] [cursor=pointer]
+          - generic [ref=e65]:
+            - generic [ref=e66]: 👨‍💻
+            - heading "老王说科技" [level=3] [ref=e67]
+            - generic [ref=e68]: 数码测评
+            - generic [ref=e69]: 运营中
+            - generic [ref=e71]: 粉丝 8.3万 · 视频 124
+            - generic [ref=e72]:
+              - button "编辑" [ref=e73] [cursor=pointer]
+              - button "详情" [ref=e74] [cursor=pointer]
+              - button "删除" [ref=e75] [cursor=pointer]
+          - generic [ref=e76]:
+            - generic [ref=e77]: 👧
+            - heading "元气少女Mia" [level=3] [ref=e78]
+            - generic [ref=e79]: 生活好物
+            - generic [ref=e80]: 运营中
+            - generic [ref=e82]: 粉丝 25.1万 · 视频 203
+            - generic [ref=e83]:
+              - button "编辑" [ref=e84] [cursor=pointer]
+              - button "详情" [ref=e85] [cursor=pointer]
+              - button "删除" [ref=e86] [cursor=pointer]
+          - generic [ref=e87]:
+            - generic [ref=e88]: 🧑‍🏫
+            - heading "知识星球Leo" [level=3] [ref=e89]
+            - generic [ref=e90]: 知识科普
+            - generic [ref=e91]: 待配置
+            - generic [ref=e93]: 粉丝 5.6万 · 视频 45
+            - generic [ref=e94]:
+              - button "编辑" [ref=e95] [cursor=pointer]
+              - button "详情" [ref=e96] [cursor=pointer]
+              - button "删除" [ref=e97] [cursor=pointer]
+          - generic [ref=e98]:
+            - generic [ref=e99]: 🧑‍🎤
+            - heading "潮玩小Z" [level=3] [ref=e100]
+            - generic [ref=e101]: 潮流穿搭
+            - generic [ref=e102]: 运营中
+            - generic [ref=e104]: 粉丝 18.7万 · 视频 156
+            - generic [ref=e105]:
+              - button "编辑" [ref=e106] [cursor=pointer]
+              - button "详情" [ref=e107] [cursor=pointer]
+              - button "删除" [ref=e108] [cursor=pointer]
+          - generic [ref=e109]:
+            - generic [ref=e110]: 👨‍🍳
+            - heading "美食家大厨" [level=3] [ref=e111]
+            - generic [ref=e112]: 美食探店
+            - generic [ref=e113]: 待配置
+            - generic [ref=e115]: 粉丝 3.2万 · 视频 28
+            - generic [ref=e116]:
+              - button "编辑" [ref=e117] [cursor=pointer]
+              - button "详情" [ref=e118] [cursor=pointer]
+              - button "删除" [ref=e119] [cursor=pointer]
+  - generic:
+    - generic:
+      - generic:
+        - heading "详情" [level=3]
+        - button "✕"
+  - generic:
+    - generic:
+      - button "✕"
+      - generic: 您的浏览器不支持视频播放
+      - generic: 视频预览
+      - generic: 小雅 · 30秒快速种草带货

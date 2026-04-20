@@ -1,0 +1,8 @@
+# Python 依赖（用于 social-auto-upload 小红书模块）
+# 安装: pip install -r requirements.txt
+# 或: uv pip install -r requirements.txt
+
+patchright==1.58.2
+loguru==0.7.3
+opencv-python>=4.13.0.92
+segno>=1.6.6

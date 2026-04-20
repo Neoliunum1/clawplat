@@ -1,0 +1,191 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - heading "🦞 龙虾AI" [level=1] [ref=e5]
+        - paragraph [ref=e6]: AIGC 营销系统 v2.0
+      - navigation [ref=e7]:
+        - generic [ref=e8]: 📂 资源库
+        - generic [ref=e9] [cursor=pointer]:
+          - generic [ref=e10]: 🎭
+          - text: 虚拟人IP管理
+        - generic [ref=e11] [cursor=pointer]:
+          - generic [ref=e12]: 📝
+          - text: 人设库
+        - generic [ref=e13] [cursor=pointer]:
+          - generic [ref=e14]: 💬
+          - text: 话术库
+        - generic [ref=e15] [cursor=pointer]:
+          - generic [ref=e16]: 🎨
+          - text: 风格库
+        - generic [ref=e17]: 🎬 AI GC 生产工坊
+        - generic [ref=e18] [cursor=pointer]:
+          - generic [ref=e19]: 🎬
+          - text: 内容生产工作台
+        - generic [ref=e20]: 📡 账号运营中心
+        - generic [ref=e21] [cursor=pointer]:
+          - generic [ref=e22]: 📤
+          - text: 多平台发布中心
+        - generic [ref=e23] [cursor=pointer]:
+          - generic [ref=e24]: 👥
+          - text: 账号矩阵管理
+        - generic [ref=e25] [cursor=pointer]:
+          - generic [ref=e26]: 🛡️
+          - text: 防封号/自动分发
+        - generic [ref=e27]: 📊 运营
+        - generic [ref=e28] [cursor=pointer]:
+          - generic [ref=e29]: 💬
+          - text: 评论互动管理
+        - generic [ref=e30] [cursor=pointer]:
+          - generic [ref=e31]: 📊
+          - text: 数据看板
+        - generic [ref=e32] [cursor=pointer]:
+          - generic [ref=e33]: 🖥️
+          - text: AI节点集群管理
+      - generic [ref=e34]:
+        - generic [ref=e35]: L
+        - generic [ref=e36]:
+          - generic [ref=e37]: Leo 管理员
+          - generic [ref=e38]: 超级管理员
+    - generic [ref=e39]:
+      - banner [ref=e40]:
+        - generic [ref=e41]:
+          - generic [ref=e42]: 首页 / 内容生产工作台
+          - generic [ref=e43]: 内容生产工作台
+        - generic [ref=e44]:
+          - button "🔔 通知" [ref=e45] [cursor=pointer]
+          - button "⚙️" [ref=e46] [cursor=pointer]
+      - generic [ref=e120]:
+        - generic [ref=e229]:
+          - generic [ref=e230] [cursor=pointer]:
+            - generic [ref=e231]: ✓
+            - generic [ref=e232]: 选择虚拟人
+          - generic [ref=e234] [cursor=pointer]:
+            - generic [ref=e235]: ✓
+            - generic [ref=e236]: 选择模板
+          - generic [ref=e238] [cursor=pointer]:
+            - generic [ref=e239]: ✓
+            - generic [ref=e240]: 编辑脚本文案
+          - generic [ref=e242] [cursor=pointer]:
+            - generic [ref=e243]: ✓
+            - generic [ref=e244]: 配音与设置
+          - generic [ref=e246] [cursor=pointer]:
+            - generic [ref=e247]: "5"
+            - generic [ref=e248]: 生成视频
+          - generic [ref=e250] [cursor=pointer]:
+            - generic [ref=e251]: "6"
+            - generic [ref=e252]: 二次编辑
+        - generic [ref=e254]:
+          - generic [ref=e255]: 🚀 生成视频
+          - generic [ref=e256]:
+            - generic [ref=e257]: 📦 API Payload 预览
+            - generic [ref=e258]: "{ \"prompt\": \"超写实虚拟人小姐姐，形象精致自然，神态亲切有亲和力，身处明亮整洁的服装工作室场景，背景摆放着面料、衣架、服装设计稿，整体氛围专业又温馨。虚拟人正面面向镜头，自然...\", \"ref_images\": [ \"assets/xiaoya-front.jpg\", \"assets/xiaoya-side.jpg\", \"assets/xiaoya-front2.jpg\", \"assets/product-vest.jpg\" ], \"resolution\": \"1080x1920\", \"duration\": 30, \"mode\": \"standard\", \"seed\": null, \"virtual_person_id\": \"ip_001\", \"template_id\": \"tpl_001\" }"
+            - generic [ref=e259]:
+              - generic [ref=e260]:
+                - text: 执行节点
+                - combobox [ref=e261] [cursor=pointer]:
+                  - option "自动分配" [selected]
+                  - option "GPU-Node-01"
+                  - option "GPU-Node-02"
+              - generic [ref=e262]:
+                - text: 优先级
+                - combobox [ref=e263] [cursor=pointer]:
+                  - option "普通" [selected]
+                  - option "高"
+                  - option "紧急"
+              - button "🚀 开始生成视频" [ref=e264] [cursor=pointer]
+          - generic [ref=e324]:
+            - generic [ref=e325]: ⏳ 生成进度
+            - generic [ref=e326]:
+              - generic [ref=e327]:
+                - generic [ref=e328]: ❌
+                - generic [ref=e329]: 提交视频生成任务
+                - generic [ref=e332]: ...
+              - generic [ref=e333]:
+                - generic [ref=e334]: ⏸
+                - generic [ref=e335]: 视频渲染中
+                - generic [ref=e337]: 0%
+              - generic [ref=e338]:
+                - generic [ref=e339]: ⏸
+                - generic [ref=e340]: 获取视频结果
+                - generic [ref=e342]: "-"
+            - generic [ref=e343]:
+              - text: ❌ Failed to fetch
+              - button "🔄 重试" [ref=e344] [cursor=pointer]
+          - generic [ref=e265]:
+            - button "← 上一步" [ref=e266] [cursor=pointer]
+            - button "查看结果 / 调整 →" [ref=e267] [cursor=pointer]
+        - generic [ref=e268]:
+          - generic [ref=e269]: 📋 生产任务列表
+          - table [ref=e270]:
+            - rowgroup [ref=e271]:
+              - row "缩略图 标题 虚拟人 模板 时长 状态 创建时间 操作" [ref=e272]:
+                - columnheader "缩略图" [ref=e273]
+                - columnheader "标题" [ref=e274]
+                - columnheader "虚拟人" [ref=e275]
+                - columnheader "模板" [ref=e276]
+                - columnheader "时长" [ref=e277]
+                - columnheader "状态" [ref=e278]
+                - columnheader "创建时间" [ref=e279]
+                - columnheader "操作" [ref=e280]
+            - rowgroup [ref=e281]:
+              - row "👩‍🦰 种草带货-棕色马甲展示 小雅 30秒快速种草带货 30s 已完成 2026-04-18 14:30 ▶ 预览 发布" [ref=e282]:
+                - cell "👩‍🦰" [ref=e283]:
+                  - generic [ref=e284]: 👩‍🦰
+                - cell "种草带货-棕色马甲展示" [ref=e285]
+                - cell "小雅" [ref=e286]
+                - cell "30秒快速种草带货" [ref=e287]
+                - cell "30s" [ref=e288]
+                - cell "已完成" [ref=e289]:
+                  - generic [ref=e290]: 已完成
+                - cell "2026-04-18 14:30" [ref=e291]
+                - cell "▶ 预览 发布" [ref=e292]:
+                  - generic [ref=e293]:
+                    - button "▶ 预览" [ref=e294] [cursor=pointer]
+                    - button "发布" [ref=e295] [cursor=pointer]
+              - row "👩‍🦰 种草带货-白色衣服展示 小雅 30秒快速种草带货 30s 已完成 2026-04-18 15:10 ▶ 预览 发布" [ref=e296]:
+                - cell "👩‍🦰" [ref=e297]:
+                  - generic [ref=e298]: 👩‍🦰
+                - cell "种草带货-白色衣服展示" [ref=e299]
+                - cell "小雅" [ref=e300]
+                - cell "30秒快速种草带货" [ref=e301]
+                - cell "30s" [ref=e302]
+                - cell "已完成" [ref=e303]:
+                  - generic [ref=e304]: 已完成
+                - cell "2026-04-18 15:10" [ref=e305]
+                - cell "▶ 预览 发布" [ref=e306]:
+                  - generic [ref=e307]:
+                    - button "▶ 预览" [ref=e308] [cursor=pointer]
+                    - button "发布" [ref=e309] [cursor=pointer]
+              - row "👩‍🦰 香港西餐厅探店口播 小雅 探店博主视频 30s 已完成 2026-04-18 16:00 ▶ 预览 发布" [ref=e310]:
+                - cell "👩‍🦰" [ref=e311]:
+                  - generic [ref=e312]: 👩‍🦰
+                - cell "香港西餐厅探店口播" [ref=e313]
+                - cell "小雅" [ref=e314]
+                - cell "探店博主视频" [ref=e315]
+                - cell "30s" [ref=e316]
+                - cell "已完成" [ref=e317]:
+                  - generic [ref=e318]: 已完成
+                - cell "2026-04-18 16:00" [ref=e319]
+                - cell "▶ 预览 发布" [ref=e320]:
+                  - generic [ref=e321]:
+                    - button "▶ 预览" [ref=e322] [cursor=pointer]
+                    - button "发布" [ref=e323] [cursor=pointer]
+  - generic:
+    - generic:
+      - generic:
+        - heading "详情" [level=3]
+        - button "✕"
+  - generic [ref=e345]:
+    - generic [ref=e346]:
+      - generic [ref=e347]: ℹ️
+      - generic [ref=e348]: 当前视频接口仅支持 4/6/8 秒，已自动调整为 8s
+    - generic [ref=e349]:
+      - generic [ref=e350]: ❌
+      - generic [ref=e351]: Failed to fetch
+  - generic:
+    - generic:
+      - button "✕"
+      - generic: 您的浏览器不支持视频播放
+      - generic: 视频预览
+      - generic: 小雅 · 30秒快速种草带货

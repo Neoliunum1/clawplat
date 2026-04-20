@@ -1,0 +1,50 @@
+:root {
+  font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f5f7fa;
+}
+
+/* Ant Design 侧边栏深色主题覆盖 */
+.ant-layout-sider .ant-menu-dark {
+  background: transparent !important;
+}
+
+.ant-layout-sider .ant-menu-dark .ant-menu-item {
+  color: #94a3b8 !important;
+  border-radius: 8px;
+  margin: 2px 8px;
+}
+
+.ant-layout-sider .ant-menu-dark .ant-menu-item:hover {
+  color: #e2e8f0 !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.ant-layout-sider .ant-menu-dark .ant-menu-item-selected {
+  color: #fff !important;
+  background: rgba(37, 99, 235, 0.3) !important;
+}
+
+/* 卡片悬浮效果 */
+.ant-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
